@@ -8,6 +8,7 @@
 [![LM Studio](https://img.shields.io/badge/Works_with-LM_Studio-orange?style=flat-square)]()
 [![Pre-flight v1.6](https://img.shields.io/badge/Pre--flight-v1.6-brightgreen?style=flat-square)]()
 [![Server v1.2.0](https://img.shields.io/badge/Server-v1.2.0-blueviolet?style=flat-square)]()
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)](LICENSE)
 
 ---
 
