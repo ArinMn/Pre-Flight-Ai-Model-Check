@@ -38,7 +38,7 @@ GitHub renders the Mermaid diagrams, tables, and callouts in these files nativel
 Suggested repo description:
 
 ```text
-LM Studio MCP tool: check a GGUF before loading it (integrity + three load profiles — Safe / Optimal / Max — on your detected GPU and RAM). Pure Python stdlib, no installs.
+MCP tool: check a GGUF before loading it (integrity + three load profiles — Safe / Optimal / Max — on your detected GPU and RAM). Works with any MCP host — LM Studio, Bionic, DSH, OpenCode, Claude Desktop. Pure Python stdlib, no installs.
 ```
 
 Suggested topics: `lm-studio`, `mcp`, `model-context-protocol`, `gguf`, `llama-cpp`, `local-llm`, `rtx-3070`

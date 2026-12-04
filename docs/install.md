@@ -4,6 +4,8 @@
 
 Full setup for the pre-flight tool: the two files, the `mcp.json` entry, restart rules, and how to use it.
 
+> **Not LM Studio-only.** This guide covers LM Studio (the host tested live). The same stdio entry works in Bionic, DSH, OpenCode, Claude Desktop, and any MCP host — add it to that host's MCP config. See the [Works with](../README.md#works-with) table in the README.
+
 ---
 
 ## 1. Put the two files in LM Studio's own folder
@@ -68,7 +70,7 @@ Restart rules, because the two files behave differently:
 
 ### In LM Studio chat — pre-flight (before loading)
 
-No model needs to be loaded. Give the model the **full path** to the `.gguf` file and ask for **all three profiles** — ask for one setting and the model may report only the recommended profile:
+The model you're checking doesn't need to be loaded — but a working model must be loaded in your host to power the agent. Give the model the **full path** to the `.gguf` file and ask for **all three profiles** — ask for one setting and the model may report only the recommended profile:
 
 ```text
 Show me all three load profiles in full — A Safe, B Optimal, and C Max — don't pick just one: C:/Users/<you>/.lmstudio/models/<publisher>/<model>/<file>.gguf

@@ -1,11 +1,15 @@
 # ✈️ Pre-Flight AI Model Check
 
-**Check a GGUF before you load it — integrity, three load profiles, and a black-screen warning — from inside any MCP host.**
+**Check a GGUF before you load it — integrity, three load profiles, and a black-screen warning — from inside LM Studio, Bionic, DSH, OpenCode, Claude Desktop, or any MCP host.**
 
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue?style=flat-square&logo=python)](https://www.python.org/)
 [![Dependencies](https://img.shields.io/badge/Dependencies-stdlib_only-green?style=flat-square)]()
 [![MCP](https://img.shields.io/badge/MCP-2024--11--05-purple?style=flat-square)]()
-[![Works with](https://img.shields.io/badge/Works_with-Any_MCP_host-orange?style=flat-square)]()
+[![LM Studio](https://img.shields.io/badge/LM_Studio-orange?style=flat-square)]()
+[![Bionic](https://img.shields.io/badge/Bionic-blue?style=flat-square)]()
+[![DSH](https://img.shields.io/badge/DSH-green?style=flat-square)]()
+[![OpenCode](https://img.shields.io/badge/OpenCode-purple?style=flat-square)]()
+[![Claude Desktop](https://img.shields.io/badge/Claude_Desktop-red?style=flat-square)]()
 [![Pre-flight v1.6](https://img.shields.io/badge/Pre--flight-v1.6-brightgreen?style=flat-square)]()
 [![Server v1.2.0](https://img.shields.io/badge/Server-v1.2.0-blueviolet?style=flat-square)]()
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)](LICENSE)
@@ -128,13 +132,15 @@ C:\Users\<you>\.lmstudio\
 
 **3. Fully quit and relaunch LM Studio** (close the window **and** right-click the tray icon → Quit).
 
+Using Bionic, DSH, OpenCode, or another host? Add the same stdio entry to that host's MCP config — the server file is the same. See the [Works with](#works-with) table above.
+
 Full install, restart rules, and command-line use: [docs/install.md](docs/install.md).
 
 ---
 
 ## How to ask
 
-No model needs to be loaded. Give the model the **full path** to the `.gguf` file — with **forward slashes** — and ask for **all three profiles**:
+The model you're checking doesn't need to be loaded — but a working model must be loaded in your host to power the agent. Give the model the **full path** to the `.gguf` file — with **forward slashes** — and ask for **all three profiles**:
 
 ```text
 Show me all three load profiles in full — A Safe, B Optimal, and C Max — don't pick just one: C:/Users/<you>/.lmstudio/models/<publisher>/<model>/<file>.gguf
