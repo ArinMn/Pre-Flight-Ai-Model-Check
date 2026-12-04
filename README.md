@@ -146,6 +146,18 @@ The model you're checking doesn't need to be loaded — but a working model must
 Show me all three load profiles in full — A Safe, B Optimal, and C Max — don't pick just one: C:/Users/<you>/.lmstudio/models/<publisher>/<model>/<file>.gguf
 ```
 
+## 📋 Copy-paste this message
+
+Copy this exactly into your chat — replace the path with your own `.gguf` file. It is the message that makes the model show all three profiles instead of picking just one:
+
+```text
+Show me all three load profiles in full — A Safe, B Optimal, and C Max — don't pick just one: C:/Users/Arin-Mn/.lmstudio/models/<publisher>/<model-name>/<file>.gguf
+```
+
+> **Do not** ask for "the exact best settings" — that makes the model show only profile B (Optimal) and skip A and C.
+
+---
+
 ---
 
 ## Example output
