@@ -1,20 +1,35 @@
 # ✈️ Pre-Flight AI Model Check
 
-**Check a GGUF before you load it — integrity, three load profiles, and a black-screen warning — from inside LM Studio chat.**
+**Check a GGUF before you load it — integrity, three load profiles, and a black-screen warning — from inside any MCP host.**
 
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue?style=flat-square&logo=python)](https://www.python.org/)
 [![Dependencies](https://img.shields.io/badge/Dependencies-stdlib_only-green?style=flat-square)]()
 [![MCP](https://img.shields.io/badge/MCP-2024--11--05-purple?style=flat-square)]()
-[![LM Studio](https://img.shields.io/badge/Works_with-LM_Studio-orange?style=flat-square)]()
+[![Works with](https://img.shields.io/badge/Works_with-Any_MCP_host-orange?style=flat-square)]()
 [![Pre-flight v1.6](https://img.shields.io/badge/Pre--flight-v1.6-brightgreen?style=flat-square)]()
 [![Server v1.2.0](https://img.shields.io/badge/Server-v1.2.0-blueviolet?style=flat-square)]()
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)](LICENSE)
 
 ---
 
+## Works with
+
+This is **not LM Studio-only**. The server speaks standard MCP (2024-11-05) over stdio, so any host that supports stdio MCP servers can run it. The standalone script (`gguf-preflight.py`) needs no host at all — it is plain Python.
+
+| Host | Status |
+|---|---|
+| **LM Studio** | ✅ Tested — confirmed live in chat |
+| **Bionic** | ✅ Should work — same company, same MCP runtime as LM Studio |
+| **DSH** | Should work — standard MCP |
+| **OpenCode** | Should work — standard MCP |
+| **Claude Desktop** | Should work — standard MCP |
+| **Cursor, Cline, Continue, VS Code, Zed, Windsurf** | Should work — standard MCP |
+
+LM Studio is the host tested live. The others use the same protocol, so the same stdio entry works there too. Bionic is the most certain of the untested hosts — it runs inside LM Studio's own Electron process, so it shares the same MCP runtime.
+
 ## What it does
 
-A tiny MCP server for LM Studio chat with one tool, `gguf_preflight`. It reads a `.gguf` file directly — no model needs to be loaded — verifies its integrity, detects your GPU VRAM and system RAM, and prints **three load profiles** so you pick the trade-off instead of guessing it:
+A tiny MCP server for any MCP host with one tool, `gguf_preflight`. It reads a `.gguf` file directly — no model needs to be loaded — verifies its integrity, detects your GPU VRAM and system RAM, and prints **three load profiles** so you pick the trade-off instead of guessing it:
 
 | | Profile | What you get |
 |---|---|---|
@@ -36,7 +51,7 @@ flowchart LR
     classDef script fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
     classDef file fill:#fce4ec,stroke:#c62828,stroke-width:2px,color:#880e4f
 
-    U["👤 You<br/>in LM Studio chat"]:::you --> M["🧠 Model<br/>in LM Studio"]:::model
+    U["👤 You<br/>in your MCP host"]:::you --> M["🧠 Model<br/>in your host"]:::model
     M -->|"tools/call<br/>stdio JSON-RPC"| S["model-tools-mcp.py<br/>MCP server v1.2.0"]:::server
     S -->|"subprocess"| P["gguf-preflight.py<br/>v1.6"]:::script
     P -->|"reads file directly"| G[("📦 model.gguf")]:::file
