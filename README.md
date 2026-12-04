@@ -29,7 +29,9 @@ LM Studio is the host tested live. The others use the same protocol, so the same
 
 ## What it does
 
-A tiny MCP server for any MCP host with one tool, `gguf_preflight`. It reads a `.gguf` file directly — no model needs to be loaded — verifies its integrity, detects your GPU VRAM and system RAM, and prints **three load profiles** so you pick the trade-off instead of guessing it:
+A tiny MCP server for any MCP host with one tool, `gguf_preflight`. It reads a `.gguf` file directly — the model you're checking doesn't need to be loaded — verifies its integrity, detects your GPU VRAM and system RAM, and prints **three load profiles** so you pick the trade-off instead of guessing it:
+
+> **One thing to know:** you do need a working model loaded in your host to power the agent that calls the tool. The model being checked stays on disk; the model doing the checking is the one already running in chat.
 
 | | Profile | What you get |
 |---|---|---|
