@@ -43,7 +43,7 @@ Add only this entry to LM Studio's `mcp.json`:
 ```
 
 > [!WARNING]
-> **Use forward slashes in the path inside JSON.** Writing the Windows path with backslashes breaks on this folder: the `\.` in `.lmstudio` becomes `\.` after a backslash is stripped in a copy, and `\.` is an invalid JSON escape ("bad escaped character"). `C:/Users/<you>/.lmstudio/model-tools-mcp.py` is valid JSON, and Python on Windows accepts forward slashes.
+> **Use forward slashes in the path inside JSON.** Writing the Windows path with backslashes breaks on this folder: copying strips the backslash before the dot, so `\.lmstudio` arrives as `.lmstudio`, and `\.` is an invalid JSON escape ("bad escaped character"). `C:/Users/<you>/.lmstudio/model-tools-mcp.py` is valid JSON, and Python on Windows accepts forward slashes.
 
 Two other setup lessons from the reference PC:
 
