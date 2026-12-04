@@ -50,17 +50,17 @@ A tiny MCP server for any MCP host with one tool, `gguf_preflight`. It reads a `
 ## How it works
 
 ```mermaid
-flowchart LR
-    classDef you fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
-    classDef model fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#e65100
-    classDef server fill:#ede7f6,stroke:#6a1b9a,stroke-width:2px,color:#4a148c
-    classDef script fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
-    classDef file fill:#fce4ec,stroke:#c62828,stroke-width:2px,color:#880e4f
+flowchart TD
+    classDef you fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1,font-size:16px,font-weight:bold
+    classDef model fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#e65100,font-size:16px,font-weight:bold
+    classDef server fill:#ede7f6,stroke:#6a1b9a,stroke-width:2px,color:#4a148c,font-size:16px,font-weight:bold
+    classDef script fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20,font-size:16px,font-weight:bold
+    classDef file fill:#fce4ec,stroke:#c62828,stroke-width:2px,color:#880e4f,font-size:16px,font-weight:bold
 
-    U["👤 You<br/>in your MCP host"]:::you --> M["🧠 Model<br/>in your host"]:::model
-    M -->|"tools/call<br/>stdio JSON-RPC"| S["model-tools-mcp.py<br/>MCP server v1.2.0"]:::server
-    S -->|"subprocess"| P["gguf-preflight.py<br/>v1.6"]:::script
-    P -->|"reads file directly"| G[("📦 model.gguf")]:::file
+    U(("👤 You<br/>In Your<br/>MCP Host")):::you --> M(("🧠 Model<br/>In Your<br/>Host")):::model
+    M -->|"tools/call<br/>stdio JSON-RPC"| S(("model-tools-mcp.py<br/>MCP Server v1.2.0")):::server
+    S -->|"Subprocess"| P(("gguf-preflight.py<br/>v1.6")):::script
+    P -->|"Reads File Directly"| G(("📦 model.gguf")):::file
 ```
 
 Pure Python standard library. No pip packages, no accounts, no network calls of its own.
@@ -71,22 +71,22 @@ Pure Python standard library. No pip packages, no accounts, no network calls of 
 
 ```mermaid
 flowchart TD
-    classDef start fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1
-    classDef check fill:#fff8e1,stroke:#f9a825,stroke-width:2px,color:#f57f17
-    classDef ok fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
-    classDef fail fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#b71c1c
-    classDef profile fill:#ede7f6,stroke:#6a1b9a,stroke-width:2px,color:#4a148c
-    classDef warn fill:#fce4ec,stroke:#c62828,stroke-width:2px,color:#880e4f
+    classDef start fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1,font-size:16px,font-weight:bold
+    classDef check fill:#fff8e1,stroke:#f9a825,stroke-width:2px,color:#f57f17,font-size:16px,font-weight:bold
+    classDef ok fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20,font-size:16px,font-weight:bold
+    classDef fail fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#b71c1c,font-size:16px,font-weight:bold
+    classDef profile fill:#ede7f6,stroke:#6a1b9a,stroke-width:2px,color:#4a148c,font-size:16px,font-weight:bold
+    classDef warn fill:#fce4ec,stroke:#c62828,stroke-width:2px,color:#880e4f,font-size:16px,font-weight:bold
 
-    A["📂 Read the .gguf file"]:::start --> B{"Magic bytes = GGUF?<br/>Version + tensors parse?"}:::check
-    B -- No --> F["❌ INTEGRITY FAIL<br/>Do not load — re-download"]:::fail
-    B -- Yes --> C["🔍 Detect hardware<br/>VRAM via nvidia-smi · RAM via OS"]:::check
-    C --> D["🧮 Compute the budget<br/>VRAM − 900 MB for weights<br/>KV budget from system RAM"]:::ok
-    D --> E["📊 Emit three profiles"]:::profile
-    E --> A1["🟢 A: Safe<br/>75% offload · ctx 8192 · Q8_0 KV"]:::ok
-    E --> B1["🟡 B: Optimal<br/>max offload · largest ctx · best KV"]:::ok
-    E --> C1["🔴 C: Max<br/>full offload · largest ctx · most aggressive KV"]:::warn
-    C1 --> W["⚠️ Above C = black screen · freeze · load failure<br/>Stay at or below C — no safe setting above it"]:::warn
+    A(("📂 Read the<br/>.gguf File")):::start --> B(("Magic Bytes<br/>= GGUF?<br/>Version +<br/>Tensors Parse?")):::check
+    B -- No --> F(("❌ Integrity Fail<br/>Do Not Load —<br/>Re-Download")):::fail
+    B -- Yes --> C(("🔍 Detect<br/>Hardware<br/>VRAM via<br/>nvidia-smi ·<br/>RAM via OS")):::check
+    C --> D(("🧮 Compute<br/>the Budget<br/>VRAM − 900 MB<br/>for Weights<br/>KV Budget<br/>from System RAM")):::ok
+    D --> E(("📊 Emit<br/>Three Profiles")):::profile
+    E --> A1(("🟢 A: Safe<br/>75% Offload ·<br/>ctx 8192 ·<br/>Q8_0 KV")):::ok
+    E --> B1(("🟡 B: Optimal<br/>Max Offload ·<br/>Largest ctx ·<br/>Best KV")):::ok
+    E --> C1(("🔴 C: Max<br/>Full Offload<br/>Largest ctx<br/>Most Aggressive KV")):::warn
+    C1 --> W(("⚠️ Above C =<br/>Black Screen ·<br/>Freeze · Load Failure<br/>Stay at or Below C —<br/>No Safe Setting<br/>Above It")):::warn
 ```
 
 The budget maximizes in a fixed order: **GPU offload** first, then **context length**, then **KV quality**, then **CPU threads**. Full detail: [docs/architecture.md](docs/architecture.md).
