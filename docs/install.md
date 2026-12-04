@@ -51,7 +51,7 @@ Two other setup lessons from the reference PC:
 - **Enable only the MCP servers the current task needs.** Every enabled server's tool definitions are injected into every prompt. Enabling a dozen servers costs thousands of context tokens on every message, leaving less room for the conversation. Model Tools is light — one tool — but the rule applies to the whole `mcp.json`.
 
 > [!WARNING]
-> **Publish only the `model-tools` entry from `mcp.json`.** A full working `mcp.json` contains other servers and, in at least one case on the reference PC, an authorisation token in a header. Never commit a full `mcp.json`, a token, or any other credential.
+> **Publish only the `model-tools` entry from `mcp.json`.** A full working `mcp.json` contains other servers and, in at least one case on the reference PC, an authorization token in a header. Never commit a full `mcp.json`, a token, or any other credential.
 
 ---
 
@@ -95,8 +95,8 @@ Useful `gguf-preflight.py` options:
 
 | Option | Default | What it does |
 |---|---|---|
-| `--vram-mb N` | Detected via `nvidia-smi` | Override the GPU VRAM used for the maths, in MB |
-| `--ram-mb N` | Detected from the OS | Override the system RAM used for the maths, in MB |
+| `--vram-mb N` | Detected via `nvidia-smi` | Override the GPU VRAM used for the math, in MB |
+| `--ram-mb N` | Detected from the OS | Override the system RAM used for the math, in MB |
 
 Exit codes for `gguf-preflight.py`: `0` = check OK (even if a profile is tight — read the warnings), `1` = file not found, not a GGUF, truncated, or empty.
 

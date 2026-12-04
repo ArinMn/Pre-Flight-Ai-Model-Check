@@ -79,7 +79,7 @@ sequenceDiagram
 
 ## Hardware detection
 
-The pre-flight maths is **not** tied to one machine any more. Since v1.2 it detects the hardware it runs on:
+The pre-flight math is **not** tied to one machine any more. Since v1.2 it detects the hardware it runs on:
 
 | What | How it is found |
 |---|---|
@@ -144,7 +144,7 @@ These are not preferences. Each one cost a crash, a failed load, or a wasted dow
 - **The mmproj file must sit next to the model GGUF**, in the same folder — not in a separate folder. One mmproj serves all variants of the same base model.
 - **Do not use lmstudio-community models on LM Studio 0.4.30 (Build 1) Stable.** On the reference PC, every crashing model — Qwen3.5-9B, Gemma-4-E4B-it, Qwen3.8-27B — came from that publisher, while the same models from other publishers loaded fine, with file hashes verified intact. Use bartowski, Unsloth, ISTA-DASLab, HauhauCS, whitight, or another publisher instead.
 
-### Quantisation speed, slowest to fastest
+### Quantization speed, slowest to fastest
 
 Smaller is faster, but lower quality. The big jump is not in this list — it is whether the model fits fully on the GPU.
 

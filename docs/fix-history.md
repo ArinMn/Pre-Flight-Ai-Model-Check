@@ -24,7 +24,7 @@ The model rewrites Markdown tables, so v1.5 stops giving it Markdown to rewrite.
 
 Live result, 2026-12-04 01:30 PST: the model reproduced the block verbatim — emojis, aligned columns, warning, 🚫 section, all three profiles. The block worked. But the model showed **only the block** and dropped everything the tool prints around it: the file and hardware header, the integrity check, the model details, the VRAM math, the KV table, and the final warnings. The profiles read right; the pre-flight check around them was gone.
 
-Real text colour is not possible in LM Studio chat, so there is no coloured text to lose: the 🟢🟡🔴 emojis are the colour system, and they survive because they sit inside the block the model copies.
+Real text color is not possible in LM Studio chat, so there is no colored text to lose: the 🟢🟡🔴 emojis are the color system, and they survive because they sit inside the block the model copies.
 
 ### v1.6 — the whole report is one block
 
@@ -38,7 +38,7 @@ Live result, 2026-12-04 01:42 PST: the model showed the full report, nothing dro
 
 | Date | What happened | Result |
 |---|---|---|
-| 2026-12-03 | MCP server built — pure stdlib, stdio, pre-flight tool. Tested end-to-end over stdio: initialise, `tools/list`, the tool. | Server v1.0 working |
+| 2026-12-03 | MCP server built — pure stdlib, stdio, pre-flight tool. Tested end-to-end over stdio: initialize, `tools/list`, the tool. | Server v1.0 working |
 | 2026-12-03 evening | Tool "broken": the model could not find it, and every call errored | Root cause: `gguf-preflight.py` was missing from `.lmstudio` (only `model-tools-mcp.py`, 9,135 bytes = v1.1.0, was present) and from the old tools folder. The script was re-delivered and verified in place: `gguf-preflight.py` 16,412 bytes, `model-tools-mcp.py` 9,135 bytes |
 | 2026-12-03 | Both files moved to their permanent home | Directly in `C:\Users\<you>\.lmstudio\`, out of `C:\AI-Workspace\Tools\`, with the `mcp.json` entry rewritten in forward slashes |
 | 2026-12-04 | LM Studio "Rehydrated" error after a PC crash — a separate incident, recorded here so it is not blamed on this tool | 12 NUL-corrupted JSON files were renamed (not deleted) and LM Studio rebuilt them: one test conversation (`1796370662161.conversation.json`, 3,059 bytes, 100% NUL) plus 11 files in `.lmstudio\.internal\`. This tool reads GGUF files and writes nothing to disk, so it cannot corrupt those files; the crash did. |

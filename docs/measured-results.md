@@ -30,7 +30,7 @@ TwIL-8B (webAI-Official), the file the profiles above were calculated for:
 |---|---|
 | File | `TwIL-8B-Q4_K_M-balanced.gguf` — 4.98 GB |
 | Model | Granite8B L2Sv2 S30, architecture `granite` |
-| Quantisation (as read) | Q5_K_S (the filename says Q4_K_M — most likely a mixed "balanced" quant) |
+| Quantization (as read) | Q5_K_S (the filename says Q4_K_M — most likely a mixed "balanced" quant) |
 | Layers / hidden / heads | 40 layers, hidden 4096, 32 attention heads (8 KV heads) |
 | FFN / vocab / context | FFN 12800, vocab 100352, native context 131,072 |
 | Tensors / metadata | 363 tensors, 37 metadata entries |
