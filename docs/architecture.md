@@ -16,13 +16,13 @@ flowchart LR
     classDef script fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20
     classDef file fill:#fce4ec,stroke:#c62828,stroke-width:2px,color:#880e4f
 
-    U["👤 You<br/>in LM Studio chat"]:::you --> M["🧠 Model loaded<br/>in LM Studio"]:::model
+    U["👤 You<br/>in your MCP host"]:::you --> M["🧠 Model loaded<br/>in your host"]:::model
     M -->|"tools/call<br/>stdio JSON-RPC"| S["model-tools-mcp.py<br/>MCP server v1.2.0"]:::server
     S -->|"subprocess"| P["gguf-preflight.py<br/>v1.6"]:::script
     P -->|"reads file directly"| G[("📦 model.gguf")]:::file
 ```
 
-The server speaks MCP over **stdio** (newline-delimited JSON-RPC, protocol `2024-11-05`) — exactly what LM Studio expects from an MCP entry in `mcp.json`. It is pure Python standard library: no packages to install, no API keys, no network calls of its own. It only starts the one script it wraps (`gguf-preflight.py`), in the same folder as itself.
+The server speaks MCP over **stdio** (newline-delimited JSON-RPC, protocol `2024-11-05`) — exactly what any MCP host expects from an MCP entry. It is pure Python standard library: no packages to install, no API keys, no network calls of its own. It only starts the one script it wraps (`gguf-preflight.py`), in the same folder as itself.
 
 ### The tool
 
@@ -63,7 +63,7 @@ flowchart TD
 ```mermaid
 sequenceDiagram
     participant You
-    participant Model as Model in LM Studio
+    participant Model as Model in your host
     participant MCP as model-tools MCP
     participant File as .gguf file
     You->>Model: Check this model file before I load it: C:\...\model.gguf
@@ -72,7 +72,7 @@ sequenceDiagram
     File-->>MCP: Architecture, layers, quant, native context
     MCP-->>Model: Integrity + three load profiles (A / B / C)
     Model-->>You: Reports all three profiles as-is
-    Note over You,File: No model needs to be loaded for this to work
+    Note over You,File: The model being checked stays on disk — a working model must be loaded to power the agent
 ```
 
 ---
