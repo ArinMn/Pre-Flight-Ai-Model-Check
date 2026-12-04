@@ -106,7 +106,7 @@ For the detected VRAM (the CUDA and compute reserves are fixed; the rest scales 
 
 On the reference RTX 3070 that is 8,192 − 900 = **7,292 MB** for weights.
 
-Recommendations are maximised in a fixed order:
+Recommendations are maximized in a fixed order:
 
 1. **GPU offload** — as many layers on the GPU as fit
 2. **Context length** — the largest that fits, with the KV cache sized against system RAM
