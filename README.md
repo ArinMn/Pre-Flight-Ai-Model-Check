@@ -1,6 +1,6 @@
 # ✈️ Pre-Flight AI Model Check
 
-**Check a GGUF before you load it — integrity, three load profiles, and a black-screen warning — from inside LM Studio, Bionic, DSH, OpenCode, Claude Desktop, or any MCP host.**
+**No more black screens. No more blue screens of death. Before you load a newly downloaded model you're not sure will work on your system, pre-check it — Pre-Flight AI Model Check tells you the exact settings to use, and warns you about the crashes waiting past the max.**
 
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue?style=flat-square&logo=python)](https://www.python.org/)
 [![Dependencies](https://img.shields.io/badge/Dependencies-stdlib_only-green?style=flat-square)]()
