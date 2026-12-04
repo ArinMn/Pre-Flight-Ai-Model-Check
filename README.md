@@ -23,7 +23,7 @@ This is **not LM Studio-only**. The server speaks standard MCP (2024-11-05) over
 | Host | Status |
 |---|---|
 | **LM Studio** | ✅ Tested — confirmed live in chat |
-| **Bionic** | ✅ Should work — same company, same MCP runtime as LM Studio |
+| **Bionic** | Should work — same company, same MCP runtime as LM Studio |
 | **DSH** | Should work — standard MCP |
 | **OpenCode** | Should work — standard MCP |
 | **Claude Desktop** | Should work — standard MCP |
@@ -89,7 +89,7 @@ flowchart TD
     C1 --> W["⚠️ Above C = black screen · freeze · load failure<br/>Stay at or below C — no safe setting above it"]:::warn
 ```
 
-The budget maximises in a fixed order: **GPU offload** first, then **context length**, then **KV quality**, then **CPU threads**. Full detail: [docs/architecture.md](docs/architecture.md).
+The budget maximizes in a fixed order: **GPU offload** first, then **context length**, then **KV quality**, then **CPU threads**. Full detail: [docs/architecture.md](docs/architecture.md).
 
 ---
 
