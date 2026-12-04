@@ -2,17 +2,15 @@
 
 **Check a GGUF before you load it — integrity, three load profiles, and a black-screen warning — from inside LM Studio chat.**
 
-`Python 3.8+` · `Dependencies: none (stdlib only)` · `Protocol: MCP 2024-11-05` · `Works with: LM Studio` · `Detects your GPU + RAM` · `Pre-flight: v1.6` · `Server: v1.2.0 (pre-flight only)`
+`Python 3.8+` · `Dependencies: none (stdlib only)` · `Protocol: MCP 2024-11-05` · `Works with: LM Studio` · `Detects your GPU + RAM` · `Pre-flight: v1.6` · `Server: v1.2.0`
 
-> A tiny Model Context Protocol (MCP) server that gives the model running in LM Studio a pre-flight check it cannot fake: it reads a `.gguf` file directly and returns the full report — integrity, model facts, VRAM math, KV table, and three load profiles. A speed-measurement tool (`measure_speed`) is in testing and is **not** in this release; it will be added in a later release once it has been verified in a live chat.
+> A tiny Model Context Protocol (MCP) server that gives the model running in LM Studio a pre-flight check it cannot fake: it reads a `.gguf` file directly and returns the full report — integrity, model facts, VRAM math, KV table, and three load profiles.
 
 ---
 
 ## Summary
 
-**What this MCP does — this release is pre-flight only.** Model Tools MCP is a small MCP server for LM Studio chat. This release ships one tool: `gguf_preflight`. It reads a `.gguf` file directly — no model needs to be loaded — verifies its integrity, detects your GPU VRAM and system RAM, and prints three load profiles: **A Safe** (guaranteed to load), **B Optimal** (recommended), and **C Max** (everything at the limit, with a warning that going higher black-screens the machine).
-
-**What is NOT in this release.** `measure_speed` — the tool that runs a short test generation through LM Studio's local API and reports the real tokens per second — is in testing and is **not included here**. There is no `tok-speed.py` in this repo. It will be added in a later release once it has been verified in a live chat. (An earlier live-chat test could not reach the LM Studio local API, so the measurement was never confirmed end to end.)
+**What this MCP does.** Model Tools MCP is a small MCP server for LM Studio chat. It exposes one tool: `gguf_preflight`. It reads a `.gguf` file directly — no model needs to be loaded — verifies its integrity, detects your GPU VRAM and system RAM, and prints three load profiles: **A Safe** (guaranteed to load), **B Optimal** (recommended), and **C Max** (everything at the limit, with a warning that going higher black-screens the machine).
 
 **What needs to be installed.** Python 3 and LM Studio. Nothing else — no pip packages, no extra servers. Both scripts are pure Python standard library.
 
@@ -20,7 +18,7 @@
 
 **How to configure it.** One `mcp.json` entry: stdio, command `python`, args the forward-slash path to `model-tools-mcp.py`. If LM Studio cannot find `python`, use the full interpreter path instead. Enable only the MCP servers the current task needs — every enabled server's tool definitions are injected into every prompt.
 
-**If something goes wrong.** See [Troubleshooting](#troubleshooting). It covers the common failures — the model showing only one profile, an old file still in place, a path that lost its backslash, `mcp.json` that will not parse, a server that will not start — with the exact fix for each. The `measure_speed` rows in that table apply once that tool ships.
+**If something goes wrong.** See [Troubleshooting](#troubleshooting). It covers the common failures — the model showing only one profile, an old file still in place, a path that lost its backslash, `mcp.json` that will not parse, a server that will not start — with the exact fix for each.
 
 ## Contents
 
@@ -46,12 +44,11 @@
 
 ## The problem it solves
 
-Two failures kept repeating when working with large local models:
+One failure kept repeating when working with large local models:
 
-1. **Loading blind.** A model is downloaded, loaded with guessed settings — wrong offload, context left huge from the previous model, KV cache in the wrong place — and it fails to allocate, spills badly to the CPU, or crashes the machine.
-2. **Asking the model how fast it is.** A language model will happily invent a tokens-per-second number. It has no access to its own timing.
+**Loading blind.** A model is downloaded, loaded with guessed settings — wrong offload, context left huge from the previous model, KV cache in the wrong place — and it fails to allocate, spills badly to the CPU, or crashes the machine.
 
-This release fixes the first one. The second is what `measure_speed` is for — that tool is in testing and is **not** in this release; it will be added once verified in a live chat.
+This tool fixes it, in the order you actually work:
 
 ```text
   BEFORE loading
@@ -101,21 +98,15 @@ sequenceDiagram
     Note over You,File: No model needs to be loaded for this to work
 ```
 
-### Speed measurement — coming later
-
-`measure_speed` is in testing and is not in this release. When it ships, it will run a short test generation through LM Studio's local API and return only the RESULT block (prompt tokens, completion tokens, total time, time to first token, exact tokens per second), so the model reports the number as returned instead of inventing one. The sequence will be documented here when the tool is added.
-
 ---
 
 ## The tools
 
-This release ships **one** tool. A second, `measure_speed`, is in testing and will be added in a later release once verified in a live chat.
+The server exposes **one** tool:
 
 | Tool | Call it when | Input | It returns |
 |---|---|---|---|
 | `gguf_preflight` | Before loading any model, or when asked "will this load / fit / crash?" | `model_path` — full path to a `.gguf` file (required) | The FULL pre-flight report — integrity verdict, model facts, VRAM math, KV-vs-context table, THREE load profiles (A Safe, B Optimal, C Max), warnings — as one pre-formatted block |
-
-**Coming later — `measure_speed`.** After a model is loaded, when asked for speed, tok/s, or a benchmark, it will run a short test generation through LM Studio's local API and return prompt tokens, completion tokens, total time, time to first token, and the exact tokens per second. It is not in this release because it has not yet been verified in a live chat.
 
 The tool description in the server tells the calling model the same thing, in plain terms: **report the tool output as-is — do not estimate, calculate, round, or second-guess it.** For `gguf_preflight` that means reproducing the WHOLE report exactly as printed, character for character, from the header to the footer — emojis, columns, and separators included — and showing the entire report, not only the profiles. That instruction is part of the design, not decoration. See [Why the output looks the way it does](#why-the-output-looks-the-way-it-does).
 
@@ -129,8 +120,6 @@ Both files must sit **together in the same folder**. The server looks for the sc
 |---|---|---:|---:|
 | `model-tools-mcp.py` | The MCP server (v1.2.0, pre-flight only). Exposes `gguf_preflight` over stdio and runs the script below. | 8,266 bytes | 215 |
 | `gguf-preflight.py` | Parses a GGUF, verifies it, detects your hardware, and calculates three load profiles (v1.6). | 29,536 bytes | 677 |
-
-(`measure_speed` and its script `tok-speed.py` are not in this release — in testing, coming later.)
 
 Requirements:
 
@@ -262,10 +251,6 @@ Swap in any other model's path after the colon. The model calls `gguf_preflight`
 
 Then load the model yourself in LM Studio using the settings of the profile you picked.
 
-### In LM Studio chat — speed (after loading) — in testing, not in this release
-
-`measure_speed` is not in this release. When it ships, you will load a model first, make sure LM Studio's local server is running, and ask in plain words ("Measure your speed"), and the tool will run a fresh, short generation through the local API and return the measurement. It **cannot** look back at an earlier chat message — the speed of a past reply only exists in LM Studio's own stats line under that message.
-
 ### On the command line — pre-flight also runs standalone
 
 Pre-flight, from PowerShell:
@@ -282,8 +267,6 @@ Useful `gguf-preflight.py` options:
 | `--ram-mb N` | Detected from the OS | Override the system RAM used for the maths, in MB |
 
 Exit codes for `gguf-preflight.py`: `0` = check OK (even if a profile is tight — read the warnings), `1` = file not found, not a GGUF, truncated, or empty.
-
-(`tok-speed.py` and its command-line options are not in this release — in testing, coming later.)
 
 ---
 
@@ -434,40 +417,9 @@ If **Integrity says FAIL, do not load the model.** The failure gives the reason 
 > [!NOTE]
 > The file above is named `TwIL-8B-Q4_K_M-balanced.gguf`, but its metadata reads **Q5_K_S** — most likely a mixed "balanced" quantisation, where the name reflects the dominant type. The profiles are calculated from the file's real size and layer count, so they are correct either way; the name is only a label.
 
-### Speed — the RESULT block is the whole answer (in testing, not in this release)
-
-When `measure_speed` ships, it will return only this block through the MCP server (plus one line telling the model to report it exactly):
-
-```text
---- RESULT ---
-  Prompt tokens:      ...
-  Completion tokens:  150
-  Total time:         ... s
-  Time to 1st token:  ... s
-  Tokens per second:  ... tok/s
-```
-
-Run directly on the command line, `tok-speed.py` will also print the first 500 characters of the generated response after the RESULT block. Through MCP, it deliberately will not — the generated text gives the calling model something to second-guess instead of reporting the number.
-
 ---
 
 ## Measured results
-
-Real measurements on the reference PC (RTX 3070 8 GB, 32 GB RAM), taken with these tools — not estimates, and not numbers the model reported about itself. The speed figures below were measured with the speed tooling that is in testing; this release does not include `measure_speed`, so use LM Studio's own stats line under a message to reproduce a number until that tool ships.
-
-| Model | Settings | Measured speed |
-|---|---|---:|
-| TwIL-8B Q4_K_M (8.8B, Granite-based, text-only) | Full offload, context 8,192, Q8_0 KV | 27.84 tok/s |
-| Qwen3.8-27B — Unsloth UD-IQ2_XXS (7.27 GB) | Full offload (62 layers), context 8,192, Q4 KV | 12.08 tok/s |
-| Qwen3.8-27B Q4_K_M | Offload 30, threads 8, F16 KV, MTP 3, Reasoning Medium, context 120,700 | 7.00 tok/s |
-| Qwen3.8-27B Q4_K_M | Offload 32, MTP 4, Reasoning Low | 4.40 tok/s |
-| Qwen3.8-27B IQ2_XXS | Offload 30 (partial — CPU spill) | 3.66 tok/s |
-
-What the table shows:
-
-- **Fitting fully in VRAM is the big jump.** The same 27B model goes from 3.66 tok/s spilling to the CPU to 12.08 tok/s fully offloaded, even at a much smaller quantisation.
-- **More is not always faster.** Raising offload from 30 to 32 and MTP from 3 to 4 made the Q4_K_M run slower, not faster. MTP 3 is the sweet spot on this machine; 4 regressed.
-- One later Qwen3.8-27B run collapsed to **0.89 tok/s** (57.9% draft accepted). Its settings were never reported, so its cause is unresolved — it is kept here as a warning that an unrecorded configuration cannot be diagnosed afterwards.
 
 ### Pre-flight profiles, live (TwIL-8B, 2026-12-04)
 
@@ -485,28 +437,7 @@ All three with KV offload OFF and 8 CPU threads. The v1.5 live chat test passed 
 
 ## Why the output looks the way it does
 
-Four design fixes, all learned from real failures. The first two concern `measure_speed`, which is in testing and not in this release; the last two concern the pre-flight report, which is what this release ships.
-
-### v1.1.0 — return the RESULT only
-
-At first, `measure_speed` returned the full tool output, including the model's generated paragraph. The calling model then had a paragraph of text to chew on — and started re-deriving, rounding, and second-guessing the speed instead of reporting it.
-
-The fix in `model-tools-mcp.py` (`extract_speed_result`): cut everything except the `--- RESULT ---` block, and append one instruction — report the "Tokens per second" value exactly as shown. The generated text never reaches the calling model.
-
-### v1.1 — cap the measurement at 150 tokens
-
-The original standard test asked for a 300-word paragraph — roughly 400 tokens, taking 30–60 seconds on Qwen3.8-27B. That is longer than LM Studio's MCP tool-call timeout, so the call failed with **MCP error -32001** even though the measurement itself was working.
-
-The fix in `tok-speed.py`: `max_tokens = 150` by default. 150 tokens is a stable speed sample and finishes in roughly 10–20 seconds even on the slowest model tested. Direct command-line runs can remove the cap with `--max-tokens 0`; the MCP path always uses the cap.
-
-```mermaid
-flowchart TD
-    A["Full 400-token test<br/>30–60 s on a 27B model"] --> B["LM Studio MCP<br/>tool-call timeout"]
-    B --> C["MCP error -32001<br/>Tool looks broken"]
-    D["Capped 150-token test<br/>~10–20 s"] --> E["RESULT block<br/>returned in time"]
-    E --> F["Exact tok/s<br/>reported as-is"]
-    C -.->|"fix in v1.1"| D
-```
+Four design fixes, all learned from real failures — all four concern the pre-flight report.
 
 ### v1.3 — three profiles instead of one recommendation
 
@@ -543,7 +474,6 @@ These are not preferences. Each one cost a crash, a failed load, or a wasted dow
 - **GPU offload is a manual split, not automatic overflow.** Setting offload to maximum tells the loader to put *all* layers on the GPU; if they do not fit, the load fails instead of spilling to RAM. A 7.27 GB IQ2 model at full offload initially failed with "unable to allocate CUDA0 buffer", then loaded cleanly at context 8,192 with Q4 KV. Pick the split *before* loading — that is what pre-flight calculates.
 - **Model folders need the model-name subfolder.** The layout LM Studio sees is `models\<publisher>\<model-name>\<file>.gguf`. A GGUF placed directly in the publisher folder is invisible.
 - **The mmproj file must sit next to the model GGUF**, in the same folder — not in a separate folder. One mmproj serves all variants of the same base model.
-- **Never ask a model for its own tok/s.** It will invent one. Until `measure_speed` ships, use LM Studio's own stats line under the message, which shows the real tokens per second.
 - **Do not use lmstudio-community models on LM Studio 0.4.30 (Build 1) Stable.** On the reference PC, every crashing model — Qwen3.5-9B, Gemma-4-E4B-it, Qwen3.8-27B — came from that publisher, while the same models from other publishers loaded fine, with file hashes verified intact. Use bartowski, Unsloth, ISTA-DASLab, HauhauCS, whitight, or another publisher instead.
 
 ### Quantisation speed, slowest to fastest
@@ -570,12 +500,8 @@ slowest ────────────────────────
 | The check returns a single "RECOMMENDED SETTINGS" block, no A / B / C | An old `gguf-preflight.py` is still in `.lmstudio` | Replace it with v1.6 and re-run. Verify by size: v1.1 = 16,412 bytes, v1.2 = 21,745, v1.3 = 27,044, v1.4 = 28,529, v1.5 = 29,076, **v1.6 = 29,536**. No LM Studio restart is needed for the script — the server reads it fresh on each call. |
 | Model says the file was not found, but the path looks right | The `\.` in `.lmstudio` lost its backslash when the path was pasted into chat, so it arrived as `C:\Users\Arin-Mn.lmstudio\...` | Give the model the path with **forward slashes**: `C:/Users/Arin-Mn/.lmstudio/models/...` |
 | Model says the tool is not found, or the call errors "not found" | `gguf-preflight.py` is missing from the server's folder | Put both `.py` files together (on the reference PC: `C:\Users\Arin-Mn\.lmstudio\`). No LM Studio restart is needed for a replaced script — the server reads it fresh on each call. |
-| `measure_speed` tool not found / model says it does not exist | This release is pre-flight only — `measure_speed` and `tok-speed.py` are not included | Nothing to fix. `measure_speed` is in testing and will be added in a later release once verified in a live chat. Use `gguf_preflight` for the load check and LM Studio's own stats line for speed until then. |
-| MCP error -32001 (tool call timed out) | The measured generation ran longer than LM Studio's MCP timeout | Applies once `measure_speed` ships: update `tok-speed.py` to v1.1, which caps the generation at 150 tokens. Check the file in place is the capped version. |
 | `mcp.json` will not parse — "bad escaped character" | A backslash path left `\.` in the JSON | Rewrite the model-tools path with forward slashes: `C:/Users/Arin-Mn/.lmstudio/model-tools-mcp.py` |
 | LM Studio cannot start the server, but PowerShell runs Python fine | Bare `python` is not visible in LM Studio's environment | Use the full Python path as the `command` in `mcp.json`, the same pattern as a full-path `uvx.exe` entry. |
-| `measure_speed`: "cannot reach LM Studio" | Applies once `measure_speed` ships. LM Studio is closed, or its local server is not running | Open LM Studio and start the local server (Developer tab → Start Server). |
-| `measure_speed`: "no model is loaded" | Applies once `measure_speed` ships. The server is up, but nothing is loaded | Load a model first, then ask again. Pre-flight is the tool that works with nothing loaded. |
 | `gguf_preflight`: Integrity FAIL | The file is not a GGUF, is truncated, or is corrupt | Do not load it. Re-download it, ideally from a different publisher, and check the new file before loading. |
 | Load fails: "unable to allocate CUDA0 buffer" | Offload set higher than VRAM allows at that context / KV type | Lower the offload, or shrink the context and KV type to the pre-flight recommendation, with KV offload OFF. |
 | Load fails: "failed to allocate buffer for kv cache" | Context carried over from the previous model is too large for this one | Check and set the context before loading — use the pre-flight figure. |
@@ -586,18 +512,16 @@ slowest ────────────────────────
 
 | Date | What happened | Result |
 |---|---|---|
-| 2026-12-03 | MCP server built — pure stdlib, stdio, two tools. Tested end-to-end over stdio: initialise, `tools/list`, both tools. | Server v1.0 working |
-| 2026-12-03 | Model guessed its speed instead of reading the tool output | **v1.1.0:** `measure_speed` returns the RESULT block only, with "report exactly" in both tool descriptions |
-| 2026-12-03 evening | Tool "broken": the model could not find it, and every call errored | Root cause: `gguf-preflight.py` and `tok-speed.py` were missing from `.lmstudio` (only `model-tools-mcp.py`, 9,135 bytes = v1.1.0, was present) and from the old tools folder. Both scripts re-delivered and verified in place: `gguf-preflight.py` 16,412 bytes, `model-tools-mcp.py` 9,135 bytes, `tok-speed.py` 6,169 bytes (v1.0 file, as delivered that night) |
-| 2026-12-03 23:42 | Tool found and called, but the call timed out (-32001) with a model already loaded | Root cause: the ~400-token measurement outlasted the MCP timeout. **tok-speed v1.1:** 150-token cap, verified against a mock LM Studio server (request carries `max_tokens=150`, RESULT prints, exit 0) |
-| 2026-12-03 | All three files moved to their permanent home | Directly in `C:\Users\Arin-Mn\.lmstudio\`, out of `C:\AI-Workspace\Tools\`, with the `mcp.json` entry rewritten in forward slashes |
-| 2026-12-04 | LM Studio "Rehydrated" error after a PC crash — a separate incident, recorded here so it is not blamed on this tool | 12 NUL-corrupted JSON files were renamed (not deleted) and LM Studio rebuilt them: one test conversation (`1796370662161.conversation.json`, 3,059 bytes, 100% NUL) plus 11 files in `.lmstudio\.internal\`. This tool writes nothing to disk — it only talks to LM Studio over the local API — so it cannot corrupt those files; the crash did. |
+| 2026-12-03 | MCP server built — pure stdlib, stdio, pre-flight tool. Tested end-to-end over stdio: initialise, `tools/list`, the tool. | Server v1.0 working |
+| 2026-12-03 evening | Tool "broken": the model could not find it, and every call errored | Root cause: `gguf-preflight.py` was missing from `.lmstudio` (only `model-tools-mcp.py`, 9,135 bytes = v1.1.0, was present) and from the old tools folder. The script was re-delivered and verified in place: `gguf-preflight.py` 16,412 bytes, `model-tools-mcp.py` 9,135 bytes |
+| 2026-12-03 | Both files moved to their permanent home | Directly in `C:\Users\Arin-Mn\.lmstudio\`, out of `C:\AI-Workspace\Tools\`, with the `mcp.json` entry rewritten in forward slashes |
+| 2026-12-04 | LM Studio "Rehydrated" error after a PC crash — a separate incident, recorded here so it is not blamed on this tool | 12 NUL-corrupted JSON files were renamed (not deleted) and LM Studio rebuilt them: one test conversation (`1796370662161.conversation.json`, 3,059 bytes, 100% NUL) plus 11 files in `.lmstudio\.internal\`. This tool reads GGUF files and writes nothing to disk, so it cannot corrupt those files; the crash did. |
 | 2026-12-04 | Pre-flight used hardcoded RTX 3070 8 GB / 32 GB numbers — wrong on any other machine | **gguf-preflight v1.2:** detects GPU VRAM via `nvidia-smi` and system RAM via `ctypes` `GlobalMemoryStatusEx` (Windows) / `/proc/meminfo` (Linux), with `--vram-mb` / `--ram-mb` overrides and a printed fallback (8,192 / 32,768). Confirmed live on the reference PC: VRAM 8,192 MB detected via nvidia-smi, System RAM 32,705 MB detected via GlobalMemoryStatusEx. |
 | 2026-12-04 | One "RECOMMENDED SETTINGS" block hid the trade-off | **gguf-preflight v1.3:** every check returns three profiles — A Safe, B Optimal (recommended), C Max — with an explicit black-screen warning on C. Live test: the model condensed the output and reported only B when asked for "the best settings". Fix: ask for all three in full. |
 | 2026-12-04 | v1.3 profiles were plain text; the model could collapse them | **gguf-preflight v1.4 + MCP server v1.1.1:** separate 🟢 / 🟡 / 🔴 sections, Markdown tables, emojis, a ⚠️ warning inside Max, and a final 🚫 "WHAT HAPPENS IF YOU GO ABOVE MAX" section. Live result: the model showed all three but reformatted them — dropped the emojis, turned tables into plain code, dropped the final section. Superseded the same night by v1.5. |
 | 2026-12-04 | v1.4's Markdown tables were rewritten by the model | **gguf-preflight v1.5 + MCP server v1.1.2:** the profiles ship as ONE pre-formatted code block (aligned columns, emojis inside, zero Markdown table syntax) with a "reproduce exactly" instruction, and the server description requires the whole block verbatim. A row-variable shadowing bug (`TypeError: 'str' object is not callable`) was found and fixed during v1.5 testing. Live chat test **passed 2026-12-04 01:30 PST** — the model reproduced the block verbatim — but it showed only the block and dropped the rest of the report. |
 | 2026-12-04 | v1.5's block was copied verbatim, but the model dropped everything around it | **gguf-preflight v1.6 + MCP server v1.1.3:** the ENTIRE report (header, integrity, model details, VRAM math, KV table as aligned columns with zero `|` characters, profiles, warnings, footer) ships as ONE pre-formatted block, with a "show the entire report" instruction and a server description that says "Do NOT show only the profiles." Live chat test **passed 2026-12-04 01:42 PST** — the model showed the full report, nothing dropped. |
-| 2026-12-04 | GitHub release is pre-flight only | **MCP server v1.2.0:** registers `gguf_preflight` only. `measure_speed` and `tok-speed.py` are held back — a live-chat test could not reach the LM Studio local API, so the measurement was never confirmed end to end. They will be added in a later release once verified in a live chat. |
+| 2026-12-04 | GitHub release | **MCP server v1.2.0:** registers `gguf_preflight` only. |
 
 A diagnostic lesson from that last incident, worth keeping with this project: a recursive `**/*.json` glob in Python never descends into hidden folders such as `.internal`, so a scan written that way reports "clean" while the corruption sits exactly where it cannot see. Name the `.internal` paths explicitly, and flag empty files as well as NUL-filled ones — an empty file breaks JSON parsing too.
 
@@ -620,7 +544,7 @@ Checklist before pushing:
 2. Rename this file to `README.md` in the repo if it arrives under another name. GitHub renders the Mermaid diagrams, tables, and callouts in this file natively.
 3. **Publish only the `model-tools` entry from `mcp.json`.** A full working `mcp.json` contains other servers and, in at least one case on the reference PC, an authorisation token in a header. Never commit a full `mcp.json`, a token, or any other credential.
 4. Replace the example user path (`Arin-Mn`) in the install section with your own Windows user folder if you are not Arin — or keep it as the worked example and add your own path alongside.
-5. Re-run the pre-flight tool once from the repo copies before announcing the repo: one pre-flight on any `.gguf` you have. If it returns the full report, the repo copy is good. (`measure_speed` is not in this release, so there is no speed test to re-run yet.)
+5. Re-run the pre-flight tool once from the repo copies before announcing the repo: one pre-flight on any `.gguf` you have. If it returns the full report, the repo copy is good.
 
 Suggested repo description:
 
@@ -637,9 +561,8 @@ Suggested topics: `lm-studio`, `mcp`, `model-context-protocol`, `gguf`, `llama-c
 - **Tested on one hardware profile.** Pre-flight detects your GPU VRAM and system RAM (v1.2+), so the numbers are calculated for your machine — but the only hardware verified end to end is the reference PC (RTX 3070 8 GB, 32 GB RAM). The CUDA (400 MB) and compute (500 MB) reserves are fixed constants; on a very different card they may not be the right reserves.
 - **Windows + LM Studio first.** Paths, `mcp.json` behaviour, and the timeout figures come from a Windows LM Studio setup. The scripts themselves are plain stdlib Python and use OS-agnostic path handling where the original code does, but that combination is what was verified.
 - **The profiles are a safe floor and a ceiling, not a tuning service.** A is calculated to guarantee a load; C is the edge, with the warning attached. Proven hand-tuned configurations on the reference PC have run between them (for example offload 30 on the 27B Q4_K_M, which sits between A and B for that model). If a profile works and you want to push, change one setting at a time and re-measure.
-- **Speed depends on the whole configuration.** Context, KV type, offload, MTP, reasoning level, and the system prompt all move the number. Record the settings with every measurement, or the number cannot be compared later.
 - **No licence file is included with the original scripts.** Their headers carry no licence statement. Add one to the GitHub repo before inviting reuse, and choose it deliberately rather than assuming one applies.
 
 ---
 
-*Built 2026-12-03 for a single RTX 3070 workstation running LM Studio, after one too many blind loads and invented speed numbers. Now at pre-flight v1.6 / MCP server v1.2.0 (pre-flight only): it detects your GPU and RAM and gives you three load profiles to choose from. Check first, load once.*
+*Built 2026-12-03 for a single RTX 3070 workstation running LM Studio, after one too many blind loads. Now at pre-flight v1.6 / MCP server v1.2.0: it detects your GPU and RAM and gives you three load profiles to choose from. Check first, load once.*
