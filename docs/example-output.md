@@ -147,7 +147,7 @@ with the recommended settings.
 If **Integrity says FAIL, do not load the model.** The failure gives the reason — not a GGUF, truncated, or corrupt — and that is the answer.
 
 > [!NOTE]
-> The file above is named `TwIL-8B-Q4_K_M-balanced.gguf`, but its metadata reads **Q5_K_S** — most likely a mixed "balanced" quantisation, where the name reflects the dominant type. The profiles are calculated from the file's real size and layer count, so they are correct either way; the name is only a label.
+> The file above is named `TwIL-8B-Q4_K_M-balanced.gguf`, but its metadata reads **Q5_K_S** — most likely a mixed "balanced" quantization, where the name reflects the dominant type. The profiles are calculated from the file's real size and layer count, so they are correct either way; the name is only a label.
 
 ---
 
