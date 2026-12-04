@@ -8,19 +8,13 @@ How the pre-flight tool works: the architecture, the algorithm, hardware detecti
 
 ## Architecture
 
-```mermaid
-flowchart TD
-    classDef you fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1,font-size:16px,font-weight:bold
-    classDef model fill:#fff3e0,stroke:#ef6c00,stroke-width:2px,color:#e65100,font-size:16px,font-weight:bold
-    classDef server fill:#ede7f6,stroke:#6a1b9a,stroke-width:2px,color:#4a148c,font-size:16px,font-weight:bold
-    classDef script fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20,font-size:16px,font-weight:bold
-    classDef file fill:#fce4ec,stroke:#c62828,stroke-width:2px,color:#880e4f,font-size:16px,font-weight:bold
+![Pre-Flight AI Model Check – 5 Steps](https://raw.githubusercontent.com/ArinMn/pre-flight-ai-model-check/main/docs/images/how-it-works.svg)
 
-    U(("👤 You<br/>In Your<br/>MCP Host")):::you --> M(("🧠 Model Loaded<br/>In Your<br/>Host")):::model
-    M -->|"tools/call<br/>stdio JSON-RPC"| S(("model-tools-mcp.py<br/>MCP Server v1.2.0")):::server
-    S -->|"Subprocess"| P(("gguf-preflight.py<br/>v1.6")):::script
-    P -->|"Reads File Directly"| G(("📦 model.gguf")):::file
-```
+1. **You** — ask in your MCP host.
+2. **Model** — in your host, calls the tool.
+3. **MCP Server** — `model-tools-mcp.py` v1.2.0, over stdio JSON-RPC.
+4. **Pre-flight script** — `gguf-preflight.py` v1.6, runs as a subprocess.
+5. **model.gguf** — read directly from disk; no model load needed.
 
 The server speaks MCP over **stdio** (newline-delimited JSON-RPC, protocol `2024-11-05`) — exactly what any MCP host expects from an MCP entry. It is pure Python standard library: no packages to install, no API keys, no network calls of its own. It only starts the one script it wraps (`gguf-preflight.py`), in the same folder as itself.
 
@@ -38,25 +32,15 @@ The tool description in the server tells the calling model the same thing, in pl
 
 ## The pre-flight algorithm
 
-```mermaid
-flowchart TD
-    classDef start fill:#e3f2fd,stroke:#1565c0,stroke-width:2px,color:#0d47a1,font-size:16px,font-weight:bold
-    classDef check fill:#fff8e1,stroke:#f9a825,stroke-width:2px,color:#f57f17,font-size:16px,font-weight:bold
-    classDef ok fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px,color:#1b5e20,font-size:16px,font-weight:bold
-    classDef fail fill:#ffebee,stroke:#c62828,stroke-width:2px,color:#b71c1c,font-size:16px,font-weight:bold
-    classDef profile fill:#ede7f6,stroke:#6a1b9a,stroke-width:2px,color:#4a148c,font-size:16px,font-weight:bold
-    classDef warn fill:#fce4ec,stroke:#c62828,stroke-width:2px,color:#880e4f,font-size:16px,font-weight:bold
+![Pre-Flight AI Model Check – 7 Steps](https://raw.githubusercontent.com/ArinMn/pre-flight-ai-model-check/main/docs/images/algorithm.svg)
 
-    A(("📂 Read the<br/>.gguf File<br/>Header · Metadata ·<br/>Tensor Table")):::start --> B(("Magic Bytes<br/>= GGUF?<br/>Version +<br/>Tensors Parse?")):::check
-    B -- No --> F(("❌ Integrity Fail<br/>Do Not Load —<br/>Re-Download")):::fail
-    B -- Yes --> C(("🔍 Detect<br/>Hardware<br/>VRAM via<br/>nvidia-smi<br/>RAM via OS ·<br/>CPU Threads")):::check
-    C --> D(("🧮 Compute<br/>the Budget<br/>VRAM − 400 MB<br/>CUDA − 500 MB<br/>Compute<br/>= Weights Budget<br/>KV Budget<br/>from System RAM")):::ok
-    D --> E(("📊 Emit<br/>Three Profiles")):::profile
-    E --> A1(("🟢 A: Safe<br/>75% of Max<br/>Offload ·<br/>ctx 8192 ·<br/>Q8_0 KV<br/>Guaranteed<br/>to Load")):::ok
-    E --> B1(("🟡 B: Optimal<br/>(Recommended)<br/>Max Offload ·<br/>Largest ctx ·<br/>Best KV")):::ok
-    E --> C1(("🔴 C: Max<br/>Full Offload<br/>Largest ctx<br/>Most Aggressive KV")):::warn
-    C1 --> W(("⚠️ Above C =<br/>Black Screen ·<br/>Freeze · Load Failure<br/>Stay at or Below C —<br/>No Safe Setting<br/>Above It")):::warn
-```
+1. **Read the .gguf file** — header, metadata, tensor table.
+2. **Check integrity** — magic bytes = GGUF, version and tensors parse.
+3. **Detect hardware** — VRAM via `nvidia-smi`, RAM via OS, CPU threads.
+4. **Compute the budget** — VRAM − 900 MB for weights, KV budget from system RAM.
+5. **A: Safe** — 75% offload, context 8192, Q8_0 KV, guaranteed to load.
+6. **B: Optimal (recommended)** — max offload, largest context, best KV.
+7. **C: Max** — full offload, largest context, most aggressive KV. Above C = black screen, freeze, load failure.
 
 ### Pre-flight sequence
 
