@@ -1,101 +1,41 @@
+<div align="center">
+
 # ✈️ Pre-Flight AI Model Check
 
-**No more black screens. No more blue screens of death. Before you load a newly downloaded model you're not sure will work on your system, pre-check it — Pre-Flight AI Model Check tells you the exact settings to use, and warns you about the crashes waiting past the max.**
+**No more black screens. No more blue screens of death.**
+**Before you load a newly downloaded model you're not sure will work on your system, pre-check it — Pre-Flight AI Model Check tells you the exact settings to use, and warns you about the crashes waiting past the max.**
 
-[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-blue?style=flat-square&logo=python)](https://www.python.org/)
-[![Dependencies](https://img.shields.io/badge/Dependencies-stdlib_only-green?style=flat-square)]()
-[![MCP](https://img.shields.io/badge/MCP-2024--11--05-purple?style=flat-square)]()
-[![LM Studio](https://img.shields.io/badge/LM_Studio-orange?style=flat-square)]()
-[![Bionic](https://img.shields.io/badge/Bionic-blue?style=flat-square)]()
-[![DSH](https://img.shields.io/badge/DSH-green?style=flat-square)]()
-[![OpenCode](https://img.shields.io/badge/OpenCode-purple?style=flat-square)]()
-[![Claude Desktop](https://img.shields.io/badge/Claude_Desktop-red?style=flat-square)]()
-[![Pre-flight v1.6](https://img.shields.io/badge/Pre--flight-v1.6-brightgreen?style=flat-square)]()
-[![Server v1.2.0](https://img.shields.io/badge/Server-v1.2.0-blueviolet?style=flat-square)]()
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue?style=flat-square)](LICENSE)
+<p align="center">
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python" alt="Python 3.8+"></a>
+  <img src="https://img.shields.io/badge/Dependencies-stdlib_only-green?style=for-the-badge" alt="Dependencies: stdlib only">
+  <img src="https://img.shields.io/badge/MCP-2024--11--05-purple?style=for-the-badge" alt="MCP 2024-11-05">
+  <img src="https://img.shields.io/badge/LM_Studio-orange?style=for-the-badge" alt="LM Studio">
+  <img src="https://img.shields.io/badge/Bionic-blue?style=for-the-badge" alt="Bionic">
+  <img src="https://img.shields.io/badge/DSH-green?style=for-the-badge" alt="DSH">
+  <img src="https://img.shields.io/badge/OpenCode-purple?style=for-the-badge" alt="OpenCode">
+  <img src="https://img.shields.io/badge/Claude_Desktop-red?style=for-the-badge" alt="Claude Desktop">
+  <img src="https://img.shields.io/badge/Pre--flight-v1.6-brightgreen?style=for-the-badge" alt="Pre-flight v1.6">
+  <img src="https://img.shields.io/badge/Server-v1.2.0-blueviolet?style=for-the-badge" alt="Server v1.2.0">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue?style=for-the-badge" alt="License: Apache 2.0"></a>
+</p>
 
----
+[🤔 Why pre-flight?](#-why-pre-flight) • [🚀 Quick start](#-quick-start) • [✅ Works with](#-works-with) • [📊 Load profiles](#-load-profiles-at-a-glance) • [📚 Docs](#-docs)
 
-## Works with
-
-This is **not LM Studio-only**. The server speaks standard MCP (2024-11-05) over stdio, so any host that supports stdio MCP servers can run it. The standalone script (`gguf-preflight.py`) needs no host at all — it is plain Python.
-
-| Host | Status |
-|---|---|
-| **LM Studio** | ✅ Tested — confirmed live in chat |
-| **Bionic** | ✅ Tested — gguf_preflight confirmed live in Bionic 1.2.4 build 8 (2026-12-04) |
-| **DSH** | Should work — standard MCP |
-| **OpenCode** | Should work — standard MCP |
-| **Claude Desktop** | Should work — standard MCP |
-| **Cursor, Cline, Continue, VS Code, Zed, Windsurf** | Should work — standard MCP |
-
-LM Studio and Bionic are tested live. The others use the same protocol, so the same stdio entry works there too. Bionic runs inside LM Studio's own Electron process, so it shares the same MCP runtime — and gguf_preflight is now confirmed there too (2026-12-04, Bionic 1.2.4 build 8). See [Measured results](docs/measured-results.md).
-
-## What it does
-
-A tiny MCP server for any MCP host with one tool, `gguf_preflight`. It reads a `.gguf` file directly — the model you're checking doesn't need to be loaded — verifies its integrity, detects your GPU VRAM and system RAM, and prints **three load profiles** so you pick the trade-off instead of guessing it:
-
-> **One thing to know:** you do need a working model loaded in your host to power the agent that calls the tool. The model being checked stays on disk; the model doing the checking is the one already running in chat.
-
-| | Profile | What you get |
-|---|---|---|
-| 🟢 | **A: Safe** | Guaranteed to load. Real headroom built in. |
-| 🟡 | **B: Optimal** *(recommended)* | Best balance — fastest without risking a crash. |
-| 🔴 | **C: Max** | Everything at the limit. With a warning: go higher and the machine black-screens. |
-
-**Check first, load once, no surprises.**
-
-⚠️ **Never download models from LM Studio Community** — those downloads get corrupted with LM Studio and crash the system on load. Download the same model from Hugging Face directly from the publisher instead.
+</div>
 
 ---
 
-## How it works
+## 🤔 Why pre-flight?
 
-![Pre-Flight AI Model Check – 5 Steps](https://raw.githubusercontent.com/ArinMn/pre-flight-ai-model-check/main/docs/images/how-it-works.svg)
-
-1. **You** — ask in your MCP host.
-2. **Model** — in your host, calls the tool.
-3. **MCP Server** — `model-tools-mcp.py` v1.2.0, over stdio JSON-RPC.
-4. **Pre-flight script** — `gguf-preflight.py` v1.6, runs as a subprocess.
-5. **model.gguf** — read directly from disk; no model load needed.
-
-Pure Python standard library. No pip packages, no accounts, no network calls of its own.
+- **It checks before you load.** Integrity, hardware, and three load profiles, read from the file on disk — so a bad file or a too-big setting is caught before the load, not after the black screen.
+- **Three answers, not one.** Safe, Optimal, and Max, so you pick the trade-off instead of guessing it.
+- **It knows your machine.** GPU VRAM and system RAM are detected on the run (8,192 MB VRAM, 32,705 MB RAM on the reference PC), and the budget is maximized in a fixed order: GPU offload, then context length, then KV quality, then CPU threads.
+- **Nothing to install.** Pure Python standard library — no pip packages, no accounts, no network calls of its own.
+- **Any MCP host.** LM Studio and Bionic are tested live; any host that speaks stdio MCP should work.
 
 ---
 
-## The algorithm
-
-![Pre-Flight AI Model Check – 7 Steps](https://raw.githubusercontent.com/ArinMn/pre-flight-ai-model-check/main/docs/images/algorithm.svg)
-
-1. **Read the .gguf file** — header, metadata, tensor table.
-2. **Check integrity** — magic bytes = GGUF, version and tensors parse.
-3. **Detect hardware** — VRAM via `nvidia-smi`, RAM via OS, CPU threads.
-4. **Compute the budget** — VRAM − 900 MB for weights, KV budget from system RAM.
-5. **A: Safe** — 75% offload, context 8192, Q8_0 KV, guaranteed to load.
-6. **B: Optimal (recommended)** — max offload, largest context, best KV.
-7. **C: Max** — full offload, largest context, most aggressive KV. Above C = black screen, freeze, load failure.
-
-The budget maximizes in a fixed order: **GPU offload** first, then **context length**, then **KV quality**, then **CPU threads**. Full detail: [docs/architecture.md](docs/architecture.md).
-
----
-
-## Load profiles at a glance
-
-Live result for **TwIL-8B** (Granite 8B, 40 layers) on the reference PC — RTX 3070 8 GB, 32 GB RAM — 2026-12-04. Hardware detection confirmed on the run.
-
-| Profile | Offload | Context | K / V cache |
-|---|---|---|---|
-| 🟢 A: Safe | 30 of 40 | 8,192 | Q8_0 |
-| 🟡 B: Optimal *(recommended)* | 40 of 40 (whole model on GPU) | 131,072 | F16 |
-| 🔴 C: Max | 40 of 40 (whole model on GPU) | 131,072 | IQ4_NL |
-
-All three with KV offload **OFF** and 8 CPU threads. More results: [docs/measured-results.md](docs/measured-results.md).
-
-🔴 **Profile C confirmed max-stable live** — 2026-12-04 ~15:56 PST, TwIL-8B loaded with the max settings (40 of 40 offload, context 131,072, Q8_0 KV, KV offload OFF, 8 threads, Flash Attention ON, MTP 3) and did not crash: **20.45 tok/s** (150 tokens, 7.33 s). Full config and run history: [docs/measured-results.md](docs/measured-results.md).
-
----
-
-## Quick start
+## 🚀 Quick start
 
 **1. Put the two files in LM Studio's own folder.**
 
@@ -120,13 +60,117 @@ C:\Users\<you>\.lmstudio\
 
 **3. Fully quit and relaunch LM Studio** (close the window **and** right-click the tray icon → Quit).
 
-Using Bionic, DSH, OpenCode, or another host? Add the same stdio entry to that host's MCP config — the server file is the same. See the [Works with](#works-with) table above. Full Bionic setup (ng-mcp.json, restart rules, test): [Bionic setup](#bionic-setup).
+Using Bionic, DSH, OpenCode, or another host? Add the same stdio entry to that host's MCP config — the server file is the same. See the [Works with](#-works-with) table below. Full Bionic setup (ng-mcp.json, restart rules, test): [Bionic setup](#-bionic-setup).
 
 Full install, restart rules, and command-line use: [docs/install.md](docs/install.md).
 
 ---
 
-## Bionic setup
+## ✅ Works with
+
+This is **not LM Studio-only**. The server speaks standard MCP (2024-11-05) over stdio, so any host that supports stdio MCP servers can run it. The standalone script (`gguf-preflight.py`) needs no host at all — it is plain Python.
+
+| Host | Status |
+|---|---|
+| **LM Studio** | ✅ Tested — confirmed live in chat |
+| **Bionic** | ✅ Tested — gguf_preflight confirmed live in Bionic 1.2.4 build 8 (2026-12-04) |
+| **DSH** | Should work — standard MCP |
+| **OpenCode** | Should work — standard MCP |
+| **Claude Desktop** | Should work — standard MCP |
+| **Cursor, Cline, Continue, VS Code, Zed, Windsurf** | Should work — standard MCP |
+
+LM Studio and Bionic are tested live. The others use the same protocol, so the same stdio entry works there too. Bionic runs inside LM Studio's own Electron process, so it shares the same MCP runtime — and gguf_preflight is now confirmed there too (2026-12-04, Bionic 1.2.4 build 8). See [Measured results](docs/measured-results.md).
+
+---
+
+## 🧭 What it does
+
+A tiny MCP server for any MCP host with one tool, `gguf_preflight`. It reads a `.gguf` file directly — the model you're checking doesn't need to be loaded — verifies its integrity, detects your GPU VRAM and system RAM, and prints **three load profiles** so you pick the trade-off instead of guessing it:
+
+> **One thing to know:** you do need a working model loaded in your host to power the agent that calls the tool. The model being checked stays on disk; the model doing the checking is the one already running in chat.
+
+| | Profile | What you get |
+|---|---|---|
+| 🟢 | **A: Safe** | Guaranteed to load. Real headroom built in. |
+| 🟡 | **B: Optimal** *(recommended)* | Best balance — fastest without risking a crash. |
+| 🔴 | **C: Max** | Everything at the limit. With a warning: go higher and the machine black-screens. |
+
+**Check first, load once, no surprises.**
+
+⚠️ **Never download models from LM Studio Community** — those downloads get corrupted with LM Studio and crash the system on load. Download the same model from Hugging Face directly from the publisher instead.
+
+---
+
+## 🔄 How it works
+
+![Pre-Flight AI Model Check – 5 Steps](https://raw.githubusercontent.com/ArinMn/pre-flight-ai-model-check/main/docs/images/how-it-works.svg)
+
+1. **You** — ask in your MCP host.
+2. **Model** — in your host, calls the tool.
+3. **MCP Server** — `model-tools-mcp.py` v1.2.0, over stdio JSON-RPC.
+4. **Pre-flight script** — `gguf-preflight.py` v1.6, runs as a subprocess.
+5. **model.gguf** — read directly from disk; no model load needed.
+
+Pure Python standard library. No pip packages, no accounts, no network calls of its own.
+
+---
+
+## 🧮 The algorithm
+
+![Pre-Flight AI Model Check – 7 Steps](https://raw.githubusercontent.com/ArinMn/pre-flight-ai-model-check/main/docs/images/algorithm.svg)
+
+1. **Read the .gguf file** — header, metadata, tensor table.
+2. **Check integrity** — magic bytes = GGUF, version and tensors parse.
+3. **Detect hardware** — VRAM via `nvidia-smi`, RAM via OS, CPU threads.
+4. **Compute the budget** — VRAM − 900 MB for weights, KV budget from system RAM.
+5. **A: Safe** — 75% offload, context 8192, Q8_0 KV, guaranteed to load.
+6. **B: Optimal (recommended)** — max offload, largest context, best KV.
+7. **C: Max** — full offload, largest context, most aggressive KV. Above C = black screen, freeze, load failure.
+
+The budget maximizes in a fixed order: **GPU offload** first, then **context length**, then **KV quality**, then **CPU threads**. Full detail: [docs/architecture.md](docs/architecture.md).
+
+---
+
+## 📊 Load profiles at a glance
+
+Live result for **TwIL-8B** (Granite 8B, 40 layers) on the reference PC — RTX 3070 8 GB, 32 GB RAM — 2026-12-04. Hardware detection confirmed on the run.
+
+| Profile | Offload | Context | K / V cache |
+|---|---|---|---|
+| 🟢 A: Safe | 30 of 40 | 8,192 | Q8_0 |
+| 🟡 B: Optimal *(recommended)* | 40 of 40 (whole model on GPU) | 131,072 | F16 |
+| 🔴 C: Max | 40 of 40 (whole model on GPU) | 131,072 | IQ4_NL |
+
+All three with KV offload **OFF** and 8 CPU threads. More results: [docs/measured-results.md](docs/measured-results.md).
+
+🔴 **Profile C confirmed max-stable live** — 2026-12-04 ~15:56 PST, TwIL-8B loaded with the max settings (40 of 40 offload, context 131,072, Q8_0 KV, KV offload OFF, 8 threads, Flash Attention ON, MTP 3) and did not crash: **20.45 tok/s** (150 tokens, 7.33 s). Full config and run history: [docs/measured-results.md](docs/measured-results.md).
+
+---
+
+## 💬 How to ask
+
+The model you're checking doesn't need to be loaded — but a working model must be loaded in your host to power the agent. Give the model the **full path** to the `.gguf` file — with **forward slashes** — and ask for **all three profiles**:
+
+```text
+Show me all three load profiles in full — A Safe, B Optimal, and C Max — don't pick just one: C:/Users/<you>/.lmstudio/models/<publisher>/<model>/<file>.gguf
+```
+
+### 📋 Copy-paste this message
+
+Copy this exactly into your chat — replace the path with your own `.gguf` file. It is the message that makes the model show all three profiles instead of picking just one:
+
+```text
+Show me all three load profiles in full — A Safe, B Optimal, and C Max — don't pick just one: C:/Users/Arin-Mn/.lmstudio/models/<publisher>/<model-name>/<file>.gguf
+```
+
+> **Do not** ask for "the exact best settings" — that makes the model show only profile B (Optimal) and skip A and C.
+
+---
+
+<details>
+<summary><b>🧪 Bionic setup</b> — gguf_preflight confirmed live in Bionic 1.2.4 build 8 (2026-12-04). Click to expand.</summary>
+
+## 🧪 Bionic setup
 
 Bionic 1.2.4 build 8 is the latest version tested — `gguf_preflight` is confirmed live there. MCPs and skills are **not shared** between LM Studio and Bionic: each app has its own config (LM Studio: `mcp.json`; Bionic: `ng-mcp.json`), so the server must be added to Bionic separately.
 
@@ -177,31 +221,11 @@ Show me all three load profiles in full — A Safe, B Optimal, and C Max — don
 > [!WARNING]
 > If Bionic says **"No MCP server named 'model-tools'"** and the model loops retrying, Bionic has not reloaded `ng-mcp.json` — the file was replaced while Bionic was still running. Stop the looping chat (start a fresh one), fully quit Bionic, relaunch, and check the server is listed and enabled before retrying. Full detail: [Troubleshooting](docs/troubleshooting.md).
 
----
-
-## How to ask
-
-The model you're checking doesn't need to be loaded — but a working model must be loaded in your host to power the agent. Give the model the **full path** to the `.gguf` file — with **forward slashes** — and ask for **all three profiles**:
-
-```text
-Show me all three load profiles in full — A Safe, B Optimal, and C Max — don't pick just one: C:/Users/<you>/.lmstudio/models/<publisher>/<model>/<file>.gguf
-```
-
-## 📋 Copy-paste this message
-
-Copy this exactly into your chat — replace the path with your own `.gguf` file. It is the message that makes the model show all three profiles instead of picking just one:
-
-```text
-Show me all three load profiles in full — A Safe, B Optimal, and C Max — don't pick just one: C:/Users/Arin-Mn/.lmstudio/models/<publisher>/<model-name>/<file>.gguf
-```
-
-> **Do not** ask for "the exact best settings" — that makes the model show only profile B (Optimal) and skip A and C.
+</details>
 
 ---
 
----
-
-## Example output
+## 📄 Example output
 
 Trimmed from the live TwIL-8B run. The real report is one pre-formatted block the model copies exactly — header, integrity, model details, VRAM math, KV table, all three profiles, warnings.
 
@@ -239,7 +263,7 @@ If **Integrity says FAIL, do not load the model.**
 
 ---
 
-## Docs
+## 📚 Docs
 
 | Page | What's in it |
 |---|---|
@@ -253,4 +277,8 @@ If **Integrity says FAIL, do not load the model.**
 
 ---
 
+<div align="center">
+
 *Pre-flight v1.6 / MCP server v1.2.0. Built 2026-12-03 for a single RTX 3070 workstation running LM Studio, after one too many blind loads. Check first, load once.*
+
+</div>

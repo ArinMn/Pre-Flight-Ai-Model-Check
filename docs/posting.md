@@ -4,6 +4,11 @@
 
 Repo layout and pre-push checklist for this project.
 
+**On this page:**
+
+- [Repo layout](#repo-layout)
+- [Checklist before pushing](#checklist-before-pushing)
+- [Limitations](#limitations)
 ---
 
 ## Repo layout
@@ -51,6 +56,8 @@ Suggested topics: `lm-studio`, `mcp`, `model-context-protocol`, `gguf`, `llama-c
 - **Windows + LM Studio first.** Paths, `mcp.json` behavior, and the timeout figures come from a Windows LM Studio setup. The scripts themselves are plain stdlib Python and use OS-agnostic path handling where the original code does, but that combination is what was verified.
 - **The profiles are a safe floor and a ceiling, not a tuning service.** A is calculated to guarantee a load; C is the edge, with the warning attached. Proven hand-tuned configurations on the reference PC have run between them (for example offload 30 on the 27B Q4_K_M, which sits between A and B for that model). If a profile works and you want to push, change one setting at a time and re-check.
 - **No license file is included with the original scripts.** Their headers carry no license statement. Add one to the GitHub repo before inviting reuse, and choose it deliberately rather than assuming one applies.
+
+---
 
 ---
 

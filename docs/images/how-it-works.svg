@@ -1,39 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-503 -341 1006 642" width="1006" height="642" font-family="Arial, Helvetica, sans-serif">
-<rect x="-10000" y="-10000" width="20000" height="20000" fill="white"/>
-<text x="0" y="-296.0" text-anchor="middle" font-size="34" font-weight="bold" fill="#111111">Pre-Flight AI Model Check – 5 Steps</text>
-<path d="M 134.0 139.5 A 140 140 0 0 0 261.3 12.2" fill="none" stroke="#90CF03" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="272.6,0.9 251.5,64.8 208.7,22.0" fill="#90CF03"/>
-<text x="239.2" y="76.2" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">01</text>
-<line x1="220.8" y1="122.0" x2="220.8" y2="180.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="220.8" cy="99.0" r="4" fill="#333333"/>
-<text x="220.8" y="174.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">You</text>
-<text x="220.8" y="194.0" text-anchor="middle" font-size="17" fill="#111111">In Your MCP Host</text>
-<path d="M 261.3 -12.2 A 140 140 0 0 0 134.0 -139.5" fill="none" stroke="#85096A" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="122.7,-150.8 186.6,-129.7 143.8,-86.9" fill="#85096A"/>
-<text x="198.0" y="-117.4" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">02</text>
-<line x1="243.8" y1="-99.0" x2="265.8" y2="-99.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="220.8" cy="-99.0" r="4" fill="#333333"/>
-<text x="257.8" y="-107.0" text-anchor="start" font-size="17" font-weight="bold" fill="#111111">Model</text>
-<text x="257.8" y="-87.0" text-anchor="start" font-size="17" fill="#111111">In Your Host</text>
-<path d="M 109.6 -139.5 A 140 140 0 0 0 -17.7 -12.2" fill="none" stroke="#159794" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="-29.0,-0.9 -7.9,-64.8 34.9,-22.0" fill="#159794"/>
-<text x="4.4" y="-76.2" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">03</text>
-<line x1="22.8" y1="-122.0" x2="22.8" y2="-166.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="22.8" cy="-99.0" r="4" fill="#333333"/>
-<text x="22.8" y="-168.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">MCP Server</text>
-<text x="22.8" y="-148.0" text-anchor="middle" font-size="17" fill="#111111">model-tools-mcp.py</text>
-<path d="M 17.7 12.2 A 140 140 0 0 1 -109.6 139.5" fill="none" stroke="#6D7689" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="-120.9,150.8 -99.8,86.9 -57.0,129.7" fill="#6D7689"/>
-<text x="-45.6" y="117.4" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">04</text>
-<line x1="-22.8" y1="122.0" x2="-22.8" y2="180.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="-22.8" cy="99.0" r="4" fill="#333333"/>
-<text x="-22.8" y="174.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">gguf-preflight.py</text>
-<text x="-22.8" y="194.0" text-anchor="middle" font-size="17" fill="#111111">v1.6</text>
-<path d="M -134.0 139.5 A 140 140 0 0 1 -261.3 12.2" fill="none" stroke="#00A4DE" stroke-width="42" stroke-linecap="butt"/>
-<polygon points="-272.6,0.9 -208.7,22.0 -251.5,64.8" fill="#00A4DE"/>
-<text x="-239.2" y="76.2" text-anchor="middle" dominant-baseline="central" font-size="36" font-weight="bold" fill="white">05</text>
-<line x1="-220.8" y1="122.0" x2="-220.8" y2="180.0" stroke="#333333" stroke-width="1.5"/>
-<circle cx="-220.8" cy="99.0" r="4" fill="#333333"/>
-<text x="-220.8" y="174.0" text-anchor="middle" font-size="17" font-weight="bold" fill="#111111">model.gguf</text>
-<text x="-220.8" y="194.0" text-anchor="middle" font-size="17" fill="#111111">Read Directly</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 700" width="780" height="700" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="780" height="700" fill="white"/>
+<rect x="40" y="24" width="700" height="64" rx="10" fill="#0F2A43"/>
+<text x="390" y="56" text-anchor="middle" dominant-baseline="central" font-size="28" font-weight="bold" fill="white">Pre-Flight AI Model Check – 5 Steps</text>
+<rect x="40" y="96" width="700" height="6" fill="#E8A317"/>
+<rect x="60" y="140" width="660" height="72" rx="12" fill="white" stroke="#0F2A43" stroke-width="2"/>
+<circle cx="108" cy="176" r="24" fill="#0F2A43"/>
+<text x="108" y="176" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="bold" fill="white">1</text>
+<text x="148" y="170" font-size="21" font-weight="bold" fill="#0F2A43">You</text>
+<text x="148" y="196" font-size="16" fill="#444444">Ask in your MCP host</text>
+<line x1="390" y1="212" x2="390" y2="242" stroke="#E8A317" stroke-width="4"/>
+<polygon points="390,252 380,240 400,240" fill="#E8A317"/>
+<rect x="60" y="252" width="660" height="72" rx="12" fill="white" stroke="#0F2A43" stroke-width="2"/>
+<circle cx="108" cy="288" r="24" fill="#0E7C7B"/>
+<text x="108" y="288" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="bold" fill="white">2</text>
+<text x="148" y="282" font-size="21" font-weight="bold" fill="#0F2A43">Model</text>
+<text x="148" y="308" font-size="16" fill="#444444">In your host, calls the tool</text>
+<line x1="390" y1="324" x2="390" y2="354" stroke="#E8A317" stroke-width="4"/>
+<polygon points="390,364 380,352 400,352" fill="#E8A317"/>
+<rect x="60" y="364" width="660" height="72" rx="12" fill="white" stroke="#0F2A43" stroke-width="2"/>
+<circle cx="108" cy="400" r="24" fill="#0F2A43"/>
+<text x="108" y="400" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="bold" fill="white">3</text>
+<text x="148" y="394" font-size="21" font-weight="bold" fill="#0F2A43">MCP Server</text>
+<text x="148" y="420" font-size="16" fill="#444444">model-tools-mcp.py v1.2.0 — stdio JSON-RPC</text>
+<line x1="390" y1="436" x2="390" y2="466" stroke="#E8A317" stroke-width="4"/>
+<polygon points="390,476 380,464 400,464" fill="#E8A317"/>
+<rect x="60" y="476" width="660" height="72" rx="12" fill="white" stroke="#0F2A43" stroke-width="2"/>
+<circle cx="108" cy="512" r="24" fill="#0E7C7B"/>
+<text x="108" y="512" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="bold" fill="white">4</text>
+<text x="148" y="506" font-size="21" font-weight="bold" fill="#0F2A43">Pre-flight script</text>
+<text x="148" y="532" font-size="16" fill="#444444">gguf-preflight.py v1.6 — runs as a subprocess</text>
+<line x1="390" y1="548" x2="390" y2="578" stroke="#E8A317" stroke-width="4"/>
+<polygon points="390,588 380,576 400,576" fill="#E8A317"/>
+<rect x="60" y="588" width="660" height="72" rx="12" fill="white" stroke="#0F2A43" stroke-width="2"/>
+<circle cx="108" cy="624" r="24" fill="#D9930D"/>
+<text x="108" y="624" text-anchor="middle" dominant-baseline="central" font-size="22" font-weight="bold" fill="white">5</text>
+<text x="148" y="618" font-size="21" font-weight="bold" fill="#0F2A43">model.gguf</text>
+<text x="148" y="644" font-size="16" fill="#444444">Read directly from disk — no model load needed</text>
 </svg>
