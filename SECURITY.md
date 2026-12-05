@@ -1,5 +1,7 @@
 # Security Policy
 
+[← Back to README](README.md)
+
 ## Supported Versions
 
 | Version | Supported |
