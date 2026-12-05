@@ -4,7 +4,7 @@
 
 Full setup for the pre-flight tool: the two files, the `mcp.json` entry, restart rules, and how to use it.
 
-> **Not LM Studio-only.** This guide covers LM Studio (the host tested live). The same stdio entry works in Bionic, DSH, OpenCode, Claude Desktop, and any MCP host — add it to that host's MCP config. See the [Works with](../README.md#works-with) table in the README.
+> **Not LM Studio-only.** This guide covers LM Studio (the host tested live) and Bionic 1.2.4 build 8 (also tested live — see [Bionic setup](#bionic-setup) below). The same stdio entry works in DSH, OpenCode, Claude Desktop, and any MCP host — add it to that host's MCP config. See the [Works with](../README.md#works-with) table in the README.
 
 ---
 
@@ -99,6 +99,68 @@ Useful `gguf-preflight.py` options:
 | `--ram-mb N` | Detected from the OS | Override the system RAM used for the math, in MB |
 
 Exit codes for `gguf-preflight.py`: `0` = check OK (even if a profile is tight — read the warnings), `1` = file not found, not a GGUF, truncated, or empty.
+
+---
+
+## Bionic setup
+
+Bionic 1.2.4 build 8 is the latest version tested — `gguf_preflight` is confirmed live there. MCPs and skills are **not shared** between LM Studio and Bionic: each app has its own config (LM Studio: `mcp.json`; Bionic: `ng-mcp.json`), so the server must be added to Bionic separately.
+
+### 1. Put the same two files in LM Studio's own folder
+
+```text
+C:\Users\<you>\.lmstudio\
+├── model-tools-mcp.py      ← MCP server v1.2.0
+└── gguf-preflight.py       ← pre-flight check v1.6
+```
+
+The server file is the same one LM Studio uses. `gguf_preflight` needs no API, so it works in Bionic as-is.
+
+### 2. Add the server to Bionic's `ng-mcp.json`
+
+Bionic's MCP config is `.lmstudio\apps\bionic\.internal\ng-mcp.json`. It uses a `servers` **array** of objects — a different format from LM Studio's `mcp.json` object. Add this entry to the array, with the full Python path as the command and the server path in **forward slashes**:
+
+```json
+{
+  "name": "model-tools",
+  "description": "Check a GGUF before loading it and measure real tok/s — pre-flight load profiles and speed measurement for the local model.",
+  "enabled": true,
+  "connection": {
+    "type": "stdio",
+    "command": "C:\\Python315\\python.exe",
+    "args": ["C:/Users/<you>/.lmstudio/model-tools-mcp.py"],
+    "env": {
+      "MODEL_TOOLS_SERVER": "http://localhost:1235"
+    }
+  },
+  "id": "<generate a new UUID>"
+}
+```
+
+> [!NOTE]
+> The `id` must be a unique UUID — generate one (PowerShell: `[guid]::NewGuid()`; Python: `uuid.uuid4()`). The `env` entry sets the API server to Bionic's `localhost:1235`. It is only used by the companion `measure_speed` tool (from the [token-per-second repo](https://github.com/ArinMn/token-per-second-model-speed)) — the pre-flight-only server ignores it, so `env` may be `{}` if you run only the pre-flight server. Use the full Python path as the command — the same pattern Bionic's other servers use — because bare `python` may not be visible in Bionic's environment.
+
+### 3. Fully quit and relaunch Bionic
+
+Bionic only reads `ng-mcp.json` at startup: close the window **and** check Task Manager for a running Bionic process, then relaunch it. Check the server is listed and enabled in Bionic's MCP settings before testing.
+
+Restart rules, because the two files behave differently:
+
+- **Replacing `gguf-preflight.py`: no restart needed.** The server runs it fresh as a subprocess on every call, so a new script takes effect immediately.
+- **Replacing `model-tools-mcp.py` (the server itself): fully quit Bionic and relaunch it.** The server is a long-running process; a changed server file only loads when Bionic starts it again.
+
+### How to use it in Bionic chat — pre-flight (before loading)
+
+The model you're checking doesn't need to be loaded — but a working model must be loaded in Bionic to power the agent. Give the model the **full path** to the `.gguf` file and ask for **all three profiles**:
+
+```text
+Show me all three load profiles in full — A Safe, B Optimal, and C Max — don't pick just one: C:/Users/<you>/.lmstudio/models/<publisher>/<model>/<file>.gguf
+```
+
+**Verified 2026-12-04, Bionic 1.2.4 build 8:** the model called the tool on the TwIL-8B file and reproduced the **entire** pre-flight report exactly as printed — header, integrity (GGUF v3, 363 tensors), model details, VRAM math, KV cache table, all three profiles, the black-screen warnings, and the footer. Nothing dropped. Same numbers as the LM Studio run (VRAM 8,192 MB, RAM 32,705 MB, Q5_K_S, 40 layers).
+
+> [!WARNING]
+> If Bionic says **"No MCP server named 'model-tools'"** and the model loops retrying, Bionic has not reloaded `ng-mcp.json` — the file was replaced while Bionic was still running. Stop the looping chat (start a fresh one), fully quit Bionic, relaunch, and check the server is listed and enabled before retrying. Full detail: [Troubleshooting](troubleshooting.md).
 
 ---
 
