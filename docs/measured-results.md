@@ -18,7 +18,46 @@ The same run that produced the [full example output](example-output.md) returned
 
 All three with KV offload OFF and 8 CPU threads.
 
+🔴 **Profile C confirmed max-stable live** — 2026-12-04 ~15:56 PST, TwIL-8B loaded with the max settings and did not crash. See the confirmed config below.
+
 The v1.5 live chat test passed 2026-12-04 01:30 PST — the model reproduced the pre-formatted profiles block verbatim in LM Studio chat (emojis, aligned columns, warning, 🚫 section). The v1.6 live chat test passed the same night at 01:42 PST — the model showed the full report, nothing dropped.
+
+---
+
+## Profile C confirmed max-stable — live load, 2026-12-04 ~15:56 PST
+
+TwIL-8B loaded with the max settings from Profile C and did NOT crash — the fastest run yet. Exact config:
+
+| Setting | Value |
+|---|---|
+| GPU offload layers | 40 of 40 (whole model on GPU) |
+| Context length | 131,072 |
+| K cache type | Q8_0 |
+| V cache type | Q8_0 |
+| Offload KV Cache to GPU | OFF |
+| CPU threads | 8 |
+| Flash Attention | ON |
+| MTP (speculative decoding) | 3 |
+| Keep model loaded | ON |
+| mmap | ON |
+
+Measured with `measure_speed`, standard 300-word prompt ("write me a 300 world long paragraph about AI impact in future!"):
+
+| | |
+|---|---|
+| Tokens per second | **20.45 tok/s** |
+| Completion tokens | 150 |
+| Prompt tokens | 832 |
+| Total time | 7.33 s |
+| Time to 1st token | 2.58 s |
+| Previous run | 16.02 tok/s (9.36 s total, 2.23 s to 1st token) |
+| Change | **+4.43 tok/s (+27.7%) — Faster** |
+
+Run history (TwIL-8B): 17.74 → 18.15 → 16.06 → 16.02 → **20.45 tok/s**.
+
+**Why the max context is safe: Offload KV Cache to GPU OFF is what makes it work.** With KV offload OFF, the KV cache lives in system RAM and VRAM holds model weights only, so the full 40/40 offload plus the max 131,072 context fits without crashing. (Earlier: KV offload ON at context 120,700 with F16 KV crashed the whole system.)
+
+Note: the live test ran Q8_0 KV — higher quality than the IQ4_NL in Profile C, and still within the RAM budget for the KV cache (~10,240 MB at 131,072 context). The profile numbers themselves are unchanged.
 
 ---
 
