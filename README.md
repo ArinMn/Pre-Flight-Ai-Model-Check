@@ -23,13 +23,13 @@ This is **not LM Studio-only**. The server speaks standard MCP (2024-11-05) over
 | Host | Status |
 |---|---|
 | **LM Studio** | ✅ Tested — confirmed live in chat |
-| **Bionic** | Should work — same company, same MCP runtime as LM Studio |
+| **Bionic** | ✅ Tested — gguf_preflight confirmed live in Bionic 1.2.4 build 8 (2026-12-04) |
 | **DSH** | Should work — standard MCP |
 | **OpenCode** | Should work — standard MCP |
 | **Claude Desktop** | Should work — standard MCP |
 | **Cursor, Cline, Continue, VS Code, Zed, Windsurf** | Should work — standard MCP |
 
-LM Studio is the host tested live. The others use the same protocol, so the same stdio entry works there too. Bionic is the most certain of the untested hosts — it runs inside LM Studio's own Electron process, so it shares the same MCP runtime.
+LM Studio and Bionic are tested live. The others use the same protocol, so the same stdio entry works there too. Bionic runs inside LM Studio's own Electron process, so it shares the same MCP runtime — and gguf_preflight is now confirmed there too (2026-12-04, Bionic 1.2.4 build 8). See [Measured results](docs/measured-results.md).
 
 ## What it does
 
@@ -120,7 +120,7 @@ C:\Users\<you>\.lmstudio\
 
 **3. Fully quit and relaunch LM Studio** (close the window **and** right-click the tray icon → Quit).
 
-Using Bionic, DSH, OpenCode, or another host? Add the same stdio entry to that host's MCP config — the server file is the same. See the [Works with](#works-with) table above.
+Using Bionic, DSH, OpenCode, or another host? Add the same stdio entry to that host's MCP config — the server file is the same. See the [Works with](#works-with) table above. Bionic's config is `ng-mcp.json`, which uses a `servers` array (different from LM Studio's `mcp.json` object format) — add the entry there with the full Python path as the command and the server path in forward slashes, then fully quit and relaunch Bionic (close the window and check Task Manager for a running Bionic process) so it picks up the new server. Full Bionic setup: [Measured results](docs/measured-results.md).
 
 Full install, restart rules, and command-line use: [docs/install.md](docs/install.md).
 
