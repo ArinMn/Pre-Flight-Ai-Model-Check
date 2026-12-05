@@ -4,6 +4,17 @@
 
 How the pre-flight tool works: the architecture, the algorithm, hardware detection, and the rules that keep loads from crashing.
 
+**On this page:**
+
+- [Architecture](#architecture)
+  - [The tool](#the-tool)
+- [The pre-flight algorithm](#the-pre-flight-algorithm)
+  - [Pre-flight sequence](#pre-flight-sequence)
+- [Hardware detection](#hardware-detection)
+  - [How the VRAM budget is split](#how-the-vram-budget-is-split)
+- [Load profiles (A / B / C)](#load-profiles-a--b--c)
+- [Rules that keep loads from crashing](#rules-that-keep-loads-from-crashing)
+  - [Quantization speed, slowest to fastest](#quantization-speed-slowest-to-fastest)
 ---
 
 ## Architecture
@@ -140,4 +151,6 @@ slowest ────────────────────────
 
 ---
 
-[← Back to README](../README.md)
+---
+
+[← Back to README](../README.md) · [Next: Example output →](example-output.md)
