@@ -61,6 +61,42 @@ Note: the live test ran Q8_0 KV — higher quality than the IQ4_NL in Profile C,
 
 ---
 
+## gguf_preflight verified in Bionic 1.2.4 build 8 (2026-12-04)
+
+`gguf_preflight` is now confirmed live in Bionic too — not just LM Studio. After a full quit and relaunch of Bionic 1.2.4 build 8, the model called the tool on the same TwIL-8B file and reproduced the **entire** pre-flight report exactly as printed — header, integrity (GGUF v3, 363 tensors), model details, VRAM math, KV cache table, all three profiles, the black-screen warnings, and the footer. Nothing dropped. Same numbers as the LM Studio run (VRAM 8,192 MB, RAM 32,705 MB, Q5_K_S, 40 layers).
+
+### Bionic setup
+
+Bionic's MCP config is `ng-mcp.json` (in `.lmstudio\apps\bionic\.internal\`). It uses a `servers` **array** of objects — a different format from LM Studio's `mcp.json` object. The model-tools entry:
+
+```json
+{
+  "name": "model-tools",
+  "description": "Check a GGUF before loading it and measure real tok/s — pre-flight load profiles and speed measurement for the local model.",
+  "enabled": true,
+  "connection": {
+    "type": "stdio",
+    "command": "C:\\Python315\\python.exe",
+    "args": ["C:/Users/Arin-Mn/.lmstudio/model-tools-mcp.py"],
+    "env": {}
+  },
+  "id": "f56844ec-0440-4a67-a8b0-373fde15bdb4"
+}
+```
+
+Notes:
+
+- **Use the full Python path as the command** (`C:\Python315\python.exe` on the reference PC) — the same pattern Bionic's other servers use. Bare `python` may not be visible in Bionic's environment.
+- **The server path in args uses forward slashes** — `C:/Users/Arin-Mn/.lmstudio/model-tools-mcp.py`.
+- **Bionic only reads `ng-mcp.json` at startup.** After adding the entry, fully quit Bionic (close the window **and** check Task Manager for a running Bionic process) and relaunch it.
+- `gguf_preflight` needs no API, so it works in Bionic as-is — no URL change. (The companion `measure_speed` tool needs the API URL set to Bionic's `localhost:1235`; see the [token-per-second repo](https://github.com/ArinMn/token-per-second-model-speed).)
+
+### First try failed, then fixed
+
+The first Bionic test returned **"No MCP server named 'model-tools'"** and the model went into a retry loop — because Bionic had not reloaded `ng-mcp.json` (the file was replaced while Bionic was still running). Fixed by a full quit + relaunch; the retest then worked. If you see that error, stop the looping chat (start a fresh one), fully quit Bionic, relaunch, and check the server is listed and enabled in Bionic's MCP settings before retrying.
+
+---
+
 ## The model
 
 TwIL-8B (webAI-Official), the file the profiles above were calculated for:
