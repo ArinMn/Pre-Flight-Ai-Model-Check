@@ -4,6 +4,14 @@
 
 What broke, what changed, and why the output looks the way it does — v1.1 → v1.6.
 
+**On this page:**
+
+- [Why the output looks the way it does](#why-the-output-looks-the-way-it-does)
+  - [v1.3 — three profiles instead of one recommendation](#v13--three-profiles-instead-of-one-recommendation)
+  - [v1.4 — separate visual sections (and what the model did to them)](#v14--separate-visual-sections-and-what-the-model-did-to-them)
+  - [v1.5 — one pre-formatted block, copied verbatim](#v15--one-pre-formatted-block-copied-verbatim)
+  - [v1.6 — the whole report is one block](#v16--the-whole-report-is-one-block)
+- [Fix history](#fix-history)
 ---
 
 ## Why the output looks the way it does
@@ -53,4 +61,6 @@ A diagnostic lesson from that last incident, worth keeping with this project: a 
 
 ---
 
-[← Back to README](../README.md)
+---
+
+[← Back to README](../README.md) · [Next: Posting →](posting.md)
