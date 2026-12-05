@@ -6,6 +6,9 @@ The full pre-flight report for TwIL-8B on the reference PC (RTX 3070 8 GB, 32 GB
 
 Since v1.6, the tool prints the **entire report as one pre-formatted block** (inside a code fence) — header, integrity, model details, VRAM math, KV table, all three profiles, and warnings — plus an instruction line telling the calling model to reproduce the whole report exactly as printed. The block is the answer — the model copies it, it does not rewrite it. See [Fix history](fix-history.md) for why it is shaped this way.
 
+**On this page:**
+
+- [Profile C confirmed live](#profile-c-confirmed-live)
 ---
 
 ~~~text
@@ -150,9 +153,10 @@ The max settings above were loaded live on 2026-12-04 ~15:56 PST and did NOT cra
 
 If **Integrity says FAIL, do not load the model.** The failure gives the reason — not a GGUF, truncated, or corrupt — and that is the answer.
 
-> [!NOTE]
-> The file above is named `TwIL-8B-Q4_K_M-balanced.gguf`, but its metadata reads **Q5_K_S** — most likely a mixed "balanced" quantization, where the name reflects the dominant type. The profiles are calculated from the file's real size and layer count, so they are correct either way; the name is only a label.
+> **Note:** The file above is named `TwIL-8B-Q4_K_M-balanced.gguf`, but its metadata reads **Q5_K_S** — most likely a mixed "balanced" quantization, where the name reflects the dominant type. The profiles are calculated from the file's real size and layer count, so they are correct either way; the name is only a label.
 
 ---
 
-[← Back to README](../README.md)
+---
+
+[← Back to README](../README.md) · [Next: Measured results →](measured-results.md)
