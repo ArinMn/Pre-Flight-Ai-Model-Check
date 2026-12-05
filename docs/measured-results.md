@@ -78,9 +78,11 @@ Bionic's MCP config is `ng-mcp.json` (in `.lmstudio\apps\bionic\.internal\`). It
     "type": "stdio",
     "command": "C:\\Python315\\python.exe",
     "args": ["C:/Users/Arin-Mn/.lmstudio/model-tools-mcp.py"],
-    "env": {}
+    "env": {
+      "MODEL_TOOLS_SERVER": "http://localhost:1235"
+    }
   },
-  "id": "f56844ec-0440-4a67-a8b0-373fde15bdb4"
+  "id": "<generate a new UUID>"
 }
 ```
 
@@ -88,8 +90,9 @@ Notes:
 
 - **Use the full Python path as the command** (`C:\Python315\python.exe` on the reference PC) — the same pattern Bionic's other servers use. Bare `python` may not be visible in Bionic's environment.
 - **The server path in args uses forward slashes** — `C:/Users/Arin-Mn/.lmstudio/model-tools-mcp.py`.
+- **The `id` must be a unique UUID** — generate one (PowerShell: `[guid]::NewGuid()`; Python: `uuid.uuid4()`). Do not copy the id from another install.
 - **Bionic only reads `ng-mcp.json` at startup.** After adding the entry, fully quit Bionic (close the window **and** check Task Manager for a running Bionic process) and relaunch it.
-- `gguf_preflight` needs no API, so it works in Bionic as-is — no URL change. (The companion `measure_speed` tool needs the API URL set to Bionic's `localhost:1235`; see the [token-per-second repo](https://github.com/ArinMn/token-per-second-model-speed).)
+- The `env` entry sets the API server to Bionic's `localhost:1235`. It is only used by the companion `measure_speed` tool — `gguf_preflight` needs no API, so it works in Bionic as-is and the pre-flight-only server ignores the `env` value. (The companion `measure_speed` tool needs the API URL set to Bionic's `localhost:1235`; see the [token-per-second repo](https://github.com/ArinMn/token-per-second-model-speed).)
 
 ### First try failed, then fixed
 
