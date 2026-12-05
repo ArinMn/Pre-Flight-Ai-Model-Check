@@ -45,6 +45,8 @@ A tiny MCP server for any MCP host with one tool, `gguf_preflight`. It reads a `
 
 **Check first, load once, no surprises.**
 
+⚠️ **Never download models from LM Studio Community** — those downloads get corrupted with LM Studio and crash the system on load. Download the same model from Hugging Face directly from the publisher instead.
+
 ---
 
 ## How it works
@@ -88,6 +90,8 @@ Live result for **TwIL-8B** (Granite 8B, 40 layers) on the reference PC — RTX 
 | 🔴 C: Max | 40 of 40 (whole model on GPU) | 131,072 | IQ4_NL |
 
 All three with KV offload **OFF** and 8 CPU threads. More results: [docs/measured-results.md](docs/measured-results.md).
+
+🔴 **Profile C confirmed max-stable live** — 2026-12-04 ~15:56 PST, TwIL-8B loaded with the max settings (40 of 40 offload, context 131,072, Q8_0 KV, KV offload OFF, 8 threads, Flash Attention ON, MTP 3) and did not crash: **20.45 tok/s** (150 tokens, 7.33 s). Full config and run history: [docs/measured-results.md](docs/measured-results.md).
 
 ---
 
