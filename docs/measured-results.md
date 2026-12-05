@@ -4,6 +4,15 @@
 
 Live pre-flight profiles from the reference PC — RTX 3070 8 GB, 32 GB RAM. These are the tool's own outputs, not estimates.
 
+**On this page:**
+
+- [Pre-flight profiles, live (TwIL-8B, 2026-12-04)](#pre-flight-profiles-live-twil-8b-2026-12-04)
+- [Profile C confirmed max-stable — live load, 2026-12-04 ~15:56 PST](#profile-c-confirmed-max-stable--live-load-2026-12-04-1556-pst)
+- [gguf_preflight verified in Bionic 1.2.4 build 8 (2026-12-04)](#ggufpreflight-verified-in-bionic-124-build-8-2026-12-04)
+  - [Bionic setup](#bionic-setup)
+  - [First try failed, then fixed](#first-try-failed-then-fixed)
+- [The model](#the-model)
+- [Hardware the numbers were measured on](#hardware-the-numbers-were-measured-on)
 ---
 
 ## Pre-flight profiles, live (TwIL-8B, 2026-12-04)
@@ -129,4 +138,6 @@ The profiles are calculated from the file's real size and layer count, so they a
 
 ---
 
-[← Back to README](../README.md)
+---
+
+[← Back to README](../README.md) · [Next: Troubleshooting →](troubleshooting.md)
