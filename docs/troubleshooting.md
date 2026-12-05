@@ -4,10 +4,11 @@
 
 Every common failure and its exact fix.
 
+**On this page:**
+
 ---
 
-> [!WARNING]
-> **Never download models from LM Studio Community.** Those downloads get corrupted with LM Studio and crash the system on load. Always download the same model from Hugging Face directly from the publisher.
+> **Warning:** **Never download models from LM Studio Community.** Those downloads get corrupted with LM Studio and crash the system on load. Always download the same model from Hugging Face directly from the publisher.
 
 > **Start here if setup is not working.** The short version of the setup: (1) both `.py` files together in LM Studio's own folder, (2) the `model-tools` entry in `mcp.json` with the path in forward slashes, (3) fully quit and relaunch LM Studio — and relaunch again after replacing `model-tools-mcp.py` itself. Most failures are one of those three. The table below covers each symptom with its exact fix. Full install steps: [Install](install.md).
 
@@ -29,4 +30,6 @@ Every common failure and its exact fix.
 
 ---
 
-[← Back to README](../README.md)
+---
+
+[← Back to README](../README.md) · [Next: Fix history →](fix-history.md)
