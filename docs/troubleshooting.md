@@ -6,6 +6,9 @@ Every common failure and its exact fix.
 
 ---
 
+> [!WARNING]
+> **Never download models from LM Studio Community.** Those downloads get corrupted with LM Studio and crash the system on load. Always download the same model from Hugging Face directly from the publisher.
+
 > **Start here if setup is not working.** The short version of the setup: (1) both `.py` files together in LM Studio's own folder, (2) the `model-tools` entry in `mcp.json` with the path in forward slashes, (3) fully quit and relaunch LM Studio — and relaunch again after replacing `model-tools-mcp.py` itself. Most failures are one of those three. The table below covers each symptom with its exact fix. Full install steps: [Install](install.md).
 
 | Symptom | Cause | Fix |
@@ -21,6 +24,7 @@ Every common failure and its exact fix.
 | `gguf_preflight`: Integrity FAIL | The file is not a GGUF, is truncated, or is corrupt | Do not load it. Re-download it, ideally from a different publisher, and check the new file before loading. |
 | Load fails: "unable to allocate CUDA0 buffer" | Offload set higher than VRAM allows at that context / KV type | Lower the offload, or shrink the context and KV type to the pre-flight recommendation, with KV offload OFF. |
 | Load fails: "failed to allocate buffer for kv cache" | Context carried over from the previous model is too large for this one | Check and set the context before loading — use the pre-flight figure. |
+| Model crashes on load, or the whole system crashes (black screen / freeze) right after loading a model | The model was downloaded from **LM Studio Community** — those downloads get corrupted with LM Studio (LM Studio 0.4.30 Build 1 has a bug with lmstudio-community models) and crash the system on load | Do not try to fix the load settings — the file is the problem. Re-download the **same model from Hugging Face directly from the publisher** (bartowski, Unsloth, ISTA-DASLab, HauhauCS, whitight, webAI-Official, etc.). Never use LM Studio Community for downloads. |
 
 ---
 
