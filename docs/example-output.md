@@ -142,6 +142,10 @@ with the recommended settings.
 ```
 ~~~
 
+## Profile C confirmed live
+
+The max settings above were loaded live on 2026-12-04 ~15:56 PST and did NOT crash — TwIL-8B at 40 of 40 offload, context 131,072, Q8_0 KV, KV offload OFF, 8 CPU threads, Flash Attention ON, MTP 3, Keep loaded ON, mmap ON. Measured **20.45 tok/s** (150 completion tokens, 832 prompt tokens, 7.33 s total, 2.58 s to first token) — up from 16.02 tok/s (+27.7%), the fastest TwIL-8B run yet. Full config and run history: [measured-results.md](measured-results.md).
+
 ---
 
 If **Integrity says FAIL, do not load the model.** The failure gives the reason — not a GGUF, truncated, or corrupt — and that is the answer.
